@@ -9,13 +9,13 @@
 <meta property="og:type" content="article"><meta property="og:title" content="Balón Wilson: del escaneo 3D a un gemelo digital en VR"><meta property="og:description" content="Escaneo con teléfono, Blender + Python, Sketchfab y una simulación de desgaste en Unity para Meta Quest 3S."><meta property="og:image" content="https://static-v01d.github.io/wilson-football-digital-twin/img/thumb.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://static-v01d.github.io/wilson-football-digital-twin/"><meta name="twitter:card" content="summary_large_image">
 <link rel="artifact-thumbnail" href="img/thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE   an engineering studio's case study: calm, exact, honest about estimates (Osborne's precision, Serein's calm, XQL's directness)
    IDEA    two worlds of one object: the physical ball lives on black like a product shot; its digital twin is drawn in "scan mint"; reading happens on chalk-white paper
    PICTURE a new studio render of the ball on black, full-bleed, with the headline set in staggered light lines over it; then a drag-to-compare clay/texture slider
    COLOUR  black #000, chalk #F6F6F0, graphite #18191B, leather #7A2E1C (physical), scan mint #8FF5D6 (digital), mist #8C8F94
-   TYPE    Geist 300/400/500 for headlines and text, Instrument Serif for section titles
+   TYPE    Geist only: 300 for every headline, 400/500 for text
    LAYOUT  floating pill nav; hero full-bleed with a 5-column figure strip; horizontal rail for the six steps; bordered panel grid for evidence */
 :root{--k:#000;--chalk:#F6F6F0;--paper:#FFFFFF;--g:#18191B;--mist:#8C8F94;--lea:#7A2E1C;--mint:#8FF5D6;--mintd:#0E7A60;--ld:rgba(255,255,255,.14);--ll:rgba(24,25,27,.13);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -25,7 +25,7 @@ html[data-lang=es] [data-l=en],html[data-lang=en] [data-l=es]{display:none!impor
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
-h2{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.01em}
+h2{font-family:Geist,system-ui,sans-serif;font-weight:300;font-size:clamp(36px,4.6vw,66px);line-height:1.04;letter-spacing:-.035em}
 h3{font-size:21px;font-weight:500;line-height:1.25;letter-spacing:-.01em}
 p{margin:0 0 14px;max-width:62ch}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,18px)}
@@ -141,7 +141,7 @@ p{margin:0 0 14px;max-width:62ch}
 .card figure.fit{background:#D9DBDE}.card figure.fit img{object-fit:contain}
 .card figure.dk{background:#26292D}
 .card .t{display:flex;gap:12px;align-items:baseline;margin:18px 10px 6px}
-.card .n{font-family:"Instrument Serif",serif;font-size:30px;line-height:1;color:var(--lea)}
+.card .n{font-weight:300;font-size:28px;line-height:1;color:var(--lea)}
 .card p{margin:0 10px;font-size:16px;color:#4C4F53}
 .card .tool{margin:auto 10px 0;padding-top:16px;font-size:14px;color:var(--mintd)}
 .rnav{display:flex;gap:8px;justify-content:flex-end;margin:6px max(4vw,18px) 0}
@@ -263,7 +263,7 @@ p{margin:0 0 14px;max-width:62ch}
 <style>
 .layers{border-top:1px solid var(--ld);margin-top:40px}
 .ly{display:grid;grid-template-columns:3em minmax(0,14em) minmax(0,1fr) auto;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--ld)}
-.ly i{font-style:normal;font-family:"Instrument Serif",serif;font-size:26px;color:var(--mint)}
+.ly i{font-style:normal;font-weight:300;font-size:24px;color:var(--mint)}
 .ly b{font-weight:500;color:#fff}
 .ly span{color:#A9ACB0;font-size:16px}
 .ly em{font-style:normal;font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(143,245,214,.14);color:var(--mint);white-space:nowrap}
