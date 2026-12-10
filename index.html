@@ -1,364 +1,474 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Balón Wilson gemelo digital</title>
-<meta name="claude:search" content="Caso de estudio bilingüe (español e inglés, con botón para cambiar de idioma) de portafolio sobre un balón de fútbol americano escaneado en 3D con un teléfono, limpiado en Blender con Python, publicado en Sketchfab y convertido en una simulación de desgaste en Unity para el visor Meta Quest 3S. Página larga con renders, antes y después, diagramas del flujo de trabajo y de la simulación, y una sección sobre el uso de IA. Similar a un case study de diseño 3D o realidad virtual.">
-<meta name="description" content="Escaneo con teléfono, limpieza en Blender con Python, publicación en Sketchfab y simulación de desgaste en Unity para Meta Quest 3S.">
-<meta property="og:type" content="article"><meta property="og:title" content="Balón Wilson: del escaneo 3D a un gemelo digital en VR"><meta property="og:description" content="Escaneo con teléfono, limpieza en Blender con Python, publicación en Sketchfab y simulación de desgaste en Unity para Meta Quest 3S."><meta property="og:image" content="https://static-v01d.github.io/wilson-football-digital-twin/img/thumb.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://static-v01d.github.io/wilson-football-digital-twin/"><meta property="og:locale" content="es_PR"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Caso de estudio bilingüe (español e inglés, con botón para cambiar de idioma) sobre un balón de fútbol americano escaneado en 3D con un teléfono, limpiado en Blender con Python, publicado en Sketchfab y convertido en una simulación de desgaste en Unity para Meta Quest 3S. Página oscura y marfil con renders, comparador antes/después, carrusel del proceso y diagramas. Similar a un case study de estudio de diseño o de ingeniería.">
+<meta name="description" content="Escaneo con teléfono, limpieza en Blender con Python, publicación en Sketchfab y simulación de desgaste en Unity para Meta Quest 3S. / Phone scan, Blender + Python cleanup, Sketchfab publishing and a Unity wear simulation for Meta Quest 3S.">
+<meta property="og:type" content="article"><meta property="og:title" content="Balón Wilson: del escaneo 3D a un gemelo digital en VR"><meta property="og:description" content="Escaneo con teléfono, Blender + Python, Sketchfab y una simulación de desgaste en Unity para Meta Quest 3S."><meta property="og:image" content="https://static-v01d.github.io/wilson-football-digital-twin/img/thumb.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://static-v01d.github.io/wilson-football-digital-twin/"><meta name="twitter:card" content="summary_large_image">
 <link rel="artifact-thumbnail" href="img/thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-/* VOICE  portfolio case study: confident, technical, honest about what is estimated
-   IDEA   the physical object and its digital twin: leather on one side, a cyan data layer on the other
-   PICTURE the ball itself, rendered large on a leather field, then before/after evidence and two mechanism diagrams
-   COLOUR white ground, leather #4a1c12 fields, lace white, cyan #12a8bd for everything digital
-   TYPE   Barlow Condensed 700 (sports lettering) + Barlow
-   LAYOUT full-bleed leather hero with title over the render; white bands of text beside figures; leather band again for the twin */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14100e);--ink:light-dark(#1b1310,#f2ebe6);--mute:light-dark(#6a5b54,#b3a59d);--line:light-dark(#e7dfda,#3a2e29);--panel:light-dark(#f7f2ef,#1e1814);--lea:#4a1c12;--lea2:#2c0f09;--lace:#fbf7f2;--cy:light-dark(#0b8fa2,#35c6da);--cy2:#35c6da}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE   an engineering studio's case study: calm, exact, honest about estimates (Osborne's precision, Serein's calm, XQL's directness)
+   IDEA    two worlds of one object: the physical ball lives on black like a product shot; its digital twin is drawn in "scan mint"; reading happens on chalk-white paper
+   PICTURE a new studio render of the ball on black, full-bleed, with the headline set in staggered light lines over it; then a drag-to-compare clay/texture slider
+   COLOUR  black #000, chalk #F6F6F0, graphite #18191B, leather #7A2E1C (physical), scan mint #8FF5D6 (digital), mist #8C8F94
+   TYPE    Geist 300/400/500 for headlines and text, Instrument Serif for section titles
+   LAYOUT  floating pill nav; hero full-bleed with a 5-column figure strip; horizontal rail for the six steps; bordered panel grid for evidence */
+:root{--k:#000;--chalk:#F6F6F0;--paper:#FFFFFF;--g:#18191B;--mist:#8C8F94;--lea:#7A2E1C;--mint:#8FF5D6;--mintd:#0E7A60;--ld:rgba(255,255,255,.14);--ll:rgba(24,25,27,.13);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
-h2{font-size:clamp(32px,4.2vw,48px);margin-bottom:14px}h3{font-size:24px;margin-bottom:6px}
-p{margin:0 0 14px;max-width:68ch}a{color:var(--cy)}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--chalk);color:var(--g);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;font-feature-settings:"ss01"}
+html[data-lang=es] [data-l=en],html[data-lang=en] [data-l=es]{display:none!important}
 img{max-width:100%;height:auto;display:block}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
-.scroll{overflow-x:auto}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+h2{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.01em}
+h3{font-size:21px;font-weight:500;line-height:1.25;letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:62ch}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,18px)}
+.dark{background:var(--k);color:#EDEEEA}
+.sec{padding:clamp(72px,10vw,140px) 0}
+.lede{font-size:19px;color:#55585C;max-width:56ch}
+.dark .lede{color:#A7AAAE}
+.cap{font-size:14px;color:var(--mist);margin-top:10px;max-width:80ch}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:radial-gradient(120% 90% at 70% 60%,#6b2a1a 0%,var(--lea) 45%,var(--lea2) 100%);color:var(--lace);padding-bottom:0}
-.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;font-size:15px}
-.top b{font-family:"Barlow Condensed";font-size:20px;letter-spacing:.01em}
-.top a{color:var(--lace);opacity:.85;text-decoration:none;align-self:center}
-.lang{font:600 15px Barlow,sans-serif;color:#06232a;background:var(--cy2);border:0;border-radius:999px;min-height:36px;padding:0 16px;cursor:pointer}
-.lang:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.top a:hover{opacity:1;text-decoration:underline}
-.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;margin-top:clamp(24px,4vw,48px)}
-.hero h1{font-size:clamp(40px,5.6vw,72px);margin-bottom:16px}
-.hero h1 span{color:var(--cy2)}
-.lead{font-size:19px;opacity:.92;max-width:44ch}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;margin:18px 0 22px;opacity:.9}
-.meta dt{opacity:.7}.meta dd{margin:0}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px}
-.btn.p{background:var(--cy2);color:#06232a}.btn.s{border:1.5px solid rgba(251,247,242,.55);color:var(--lace)}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.shot{position:relative}
-.shot img{width:100%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
-.tag{position:absolute;font-size:14px;background:rgba(20,8,5,.72);border:1px solid rgba(53,198,218,.6);color:#eafcff;padding:4px 10px;border-radius:6px;white-space:nowrap}
-.t1{left:14%;top:6%}
-.t2{right:2%;top:38%}
-.t3{left:6%;bottom:16%}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));border-top:1px solid rgba(251,247,242,.2);margin-top:8px}
-.figs div{padding:16px 12px 22px 0}
-.figs b{display:block;font-family:"Barlow Condensed";font-size:clamp(26px,3vw,36px);line-height:1;white-space:nowrap}
-.figs span{font-size:14px;opacity:.78}
-@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr);gap:14px}.hgrid>div{display:contents}.hero h1{order:1;margin-bottom:0}.shot{order:2}.lead{order:3}.meta{order:4;margin:0}.btns{order:5}}
-@media(max-width:520px){.tag{display:none}}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(18,19,21,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);color:#EDEEEA;width:max-content;max-width:calc(100% - 24px)}
+.nav b{font-weight:500;font-size:15px;margin-right:10px;white-space:nowrap}
+.nav a{font-size:14px;text-decoration:none;padding:8px 12px;border-radius:999px;color:#C9CBCE;white-space:nowrap}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.lang{font:500 14px Geist,sans-serif;border:0;border-radius:999px;background:var(--mint);color:#04241B;min-height:38px;padding:0 16px;cursor:pointer;white-space:nowrap}
+.lang:hover{background:#B4FAE5}
+@media(max-width:820px){.nav a{display:none}}
 </style>
-<header class="band hero">
- <div class="wrap">
-  <nav class="top" aria-label="Enlaces"><b>Luis A. Cátala García</b>
-   <span style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><a href="https://www.linkedin.com/in/luis-a-catala-garcia-3a55a2196/">LinkedIn</a><a href="https://github.com/Static-V01D">GitHub</a><a href="https://skfb.ly/pRpOY">Sketchfab</a><button type="button" class="lang" id="lang" aria-pressed="false">English</button></span></nav>
-  <div class="hgrid">
-   <div>
-    <h1>Un balón real, escaneado y convertido en <span>gemelo digital</span> en VR</h1>
-    <p class="lead">Escaneamos un balón Wilson con un teléfono, reconstruimos su malla y su textura con Python en Blender, lo publicamos en Sketchfab y construimos en Unity una simulación de cómo se desgasta con el uso, que se juega con las manos en un Meta Quest 3S.</p>
-    <dl class="meta">
-     <dt>Equipo</dt><dd>Luis Cátala y Jeffrey Andino</dd>
-     <dt>Contexto</dt><dd>COMP397S, Modeling and Simulation II · diciembre 2026</dd>
-     <dt>Herramientas</dt><dd>Scaniverse · Blender 5.3 + Python · OpenCV · Sketchfab · Unity 6 (URP, OpenXR) · Meta Quest 3S</dd>
-    </dl>
-    <div class="btns"><a class="btn p" href="https://skfb.ly/pRpOY">Ver el modelo en 3D</a><a class="btn s" href="#gemelo">Ver la simulación</a></div>
-   </div>
-   <figure class="shot">
-    <img src="img/hero.webp" width="1640" height="1025" alt="Render del balón Wilson Prestige Junior escaneado, con cordones blancos y logotipos Wilson y NFL">
-    <span class="tag t1">Cordones con su relieve escaneado</span>
-    <span class="tag t2">Textura de 8192 × 4096 px</span>
-    <span class="tag t3">Escala real: 26,9 cm</span>
-   </figure>
+<nav class="nav" aria-label="Secciones">
+ <b>Luis A. Cátala García</b>
+ <a href="#proceso"><span data-l="es">Proceso</span><span data-l="en">Process</span></a>
+ <a href="#modelo"><span data-l="es">Modelo</span><span data-l="en">Model</span></a>
+ <a href="#gemelo"><span data-l="es">Gemelo digital</span><span data-l="en">Digital twin</span></a>
+ <a href="#ia"><span data-l="es">Uso de IA</span><span data-l="en">Use of AI</span></a>
+ <button type="button" class="lang" id="lang" aria-pressed="false">English</button>
+</nav>
+
+<style>
+.hero{position:relative;min-height:min(100svh,980px);display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.hero .bg{position:absolute;top:0;right:-10%;width:112%;height:100%;object-fit:cover;object-position:70% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 48%,rgba(0,0,0,0) 70%),linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 30%)}
+.frame{position:absolute;inset:0;pointer-events:none;z-index:1;max-width:1320px;margin:0 auto;border-left:1px solid var(--ld);border-right:1px solid var(--ld)}
+.hin{position:relative;z-index:2;align-self:end;padding-top:140px}
+.hero h1{font-weight:300;font-size:clamp(44px,5.6vw,88px);line-height:1;letter-spacing:-.035em;color:#fff}
+.hero h1 span{display:block}
+.hero h1 .s2{padding-left:.6em}.hero h1 .s3{padding-left:1.2em}.hero h1 .s4{padding-left:1.8em}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-top:34px}
+.hrow p{color:#C2C4C7;font-size:18px;max-width:46ch;margin:0}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:500;font-size:16px;text-decoration:none;white-space:nowrap}
+.btn.m{background:var(--mint);color:#04241B}.btn.m:hover{background:#B4FAE5}
+.btn.o{border:1px solid rgba(255,255,255,.35);color:#fff}.btn.o:hover{background:rgba(255,255,255,.08)}
+.btn.d{background:var(--g);color:#fff}.btn.d:hover{background:#000}
+.strip{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ld);margin-top:56px}
+.strip div{padding:20px 18px 26px;border-left:1px solid var(--ld)}
+.strip div:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font-weight:300;font-size:clamp(28px,3.2vw,44px);line-height:1;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.strip span{display:block;font-size:14px;color:#9C9FA3;margin-top:8px;line-height:1.4}
+.rise{opacity:0;transform:translateY(22px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 .s2.rise{animation-delay:.1s}.hero h1 .s3.rise{animation-delay:.2s}.hero h1 .s4.rise{animation-delay:.3s}.hrow.rise{animation-delay:.45s}
+.bg.fade{opacity:0;animation:fade 1.6s ease .1s forwards}
+@keyframes rise{to{opacity:1;transform:none}}@keyframes fade{to{opacity:1}}
+@media(max-width:900px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div{border-left:0;border-top:1px solid var(--ld);padding-left:0}.strip div:nth-child(even){padding-left:18px;border-left:1px solid var(--ld)}.strip div:first-child,.strip div:nth-child(2){border-top:0}}
+@media(max-width:700px){.hero{min-height:auto}.hero .bg{position:relative;right:auto;width:100%;height:62vw;min-height:250px;object-position:74% 50%}.hero::after{display:none}.hin{padding-top:0;margin-top:-40px}.hero h1 .s2{padding-left:.4em}.hero h1 .s3{padding-left:.8em}.hero h1 .s4{padding-left:1.2em}.hrow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero dark" id="top">
+ <img class="bg fade" src="img/hero-dark.webp" width="2400" height="1350" data-alt-es="Render de estudio del balón Wilson Prestige Junior escaneado, iluminado sobre fondo negro" data-alt-en="Studio render of the scanned Wilson Prestige Junior football, lit on a black background" alt="Render de estudio del balón Wilson Prestige Junior escaneado, iluminado sobre fondo negro">
+ <div class="frame" aria-hidden="true"></div>
+ <div class="wrap hin">
+  <h1><span data-l="es"><span class="rise">Un balón real,</span><span class="s2 rise">escaneado y</span><span class="s3 rise">convertido en su</span><span class="s4 rise">gemelo digital.</span></span><span data-l="en"><span class="rise">A real football,</span><span class="s2 rise">scanned and</span><span class="s3 rise">turned into its</span><span class="s4 rise">digital twin.</span></span></h1>
+  <div class="hrow rise">
+   <p><span data-l="es">Del teléfono a Blender, de Blender a Sketchfab y de ahí a una simulación en Unity donde el balón envejece con el uso, en tus manos, dentro de un Meta Quest 3S.</span><span data-l="en">From phone to Blender, from Blender to Sketchfab, and on to a Unity simulation where the ball ages with use, in your hands, inside a Meta Quest 3S.</span></p>
+   <div class="btns"><a class="btn m" href="https://skfb.ly/pRpOY"><span data-l="es">Ver el modelo 3D</span><span data-l="en">View the 3D model</span></a><a class="btn o" href="#gemelo"><span data-l="es">Ver la simulación</span><span data-l="en">See the simulation</span></a></div>
   </div>
-  <div class="figs">
-   <div><b>182 880</b><span>triángulos, una sola pieza cerrada</span></div>
-   <div><b>≈5 mm</b><span>abolladuras corregidas (mediana 1,1 mm)</span></div>
-   <div><b>27 360</b><span>triángulos en la malla para VR</span></div>
-   <div><b>3</b><span>estados de desgaste mezclados en tiempo real</span></div>
-   <div><b>≈2 000</b><span>líneas de C# y shaders en Unity</span></div>
+  <div class="strip num">
+   <div><b>182 880</b><span data-l="es">triángulos en una sola pieza cerrada</span><span data-l="en">triangles in one watertight piece</span></div>
+   <div><b>26,9 cm</b><span data-l="es">escala real, medida desde el escaneo</span><span data-l="en">real scale, measured from the scan</span></div>
+   <div><b>≈5 mm</b><span data-l="es">abolladuras corregidas, mediana 1,1 mm</span><span data-l="en">dents corrected, median 1.1 mm</span></div>
+   <div><b>8192 px</b><span data-l="es">de ancho en la textura reparada</span><span data-l="en">wide, the repaired texture</span></div>
+   <div><b>3</b><span data-l="es">estados de desgaste mezclados en tiempo real</span><span data-l="en">wear states blended in real time</span></div>
   </div>
  </div>
 </header>
 
 <style>
-.secnav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.secnav .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);white-space:nowrap}
-.secnav a{flex:none;padding:8px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
-.secnav a:hover,.secnav a:focus-visible{background:var(--panel)}
-@media(max-width:899px){.secnav{position:static}}
+.say{padding:clamp(90px,12vw,170px) 0}
+.say p.big{font-weight:300;font-size:clamp(28px,3.9vw,54px);line-height:1.14;letter-spacing:-.02em;max-width:24ch;color:#fff;margin:0}
+.say .w{color:#6E7175;transition:color .35s}
+.say .w.on{color:#fff}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:64px;border-top:1px solid var(--ld)}
+.meta div{padding:18px 18px 0 0}
+.meta dt{font-size:14px;color:#8C8F94;margin-bottom:4px}
+.meta dd{margin:0;font-size:16px;color:#DADCDF}
+@media(max-width:700px){.meta{grid-template-columns:minmax(0,1fr)}}
 </style>
-<nav class="secnav" aria-label="Secciones"><div class="scroll"><a href="#resumen">Resumen</a><a href="#flujo">Flujo de trabajo</a><a href="#limpieza">Escaneo y limpieza</a><a href="#detalle">Detalle</a><a href="#vr">Sketchfab y VR</a><a href="#gemelo">Gemelo digital</a><a href="#siguiente">Siguientes pasos</a><a href="#ia">Herramientas e IA</a></div></nav>
-
-<style>
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
-.three h3{color:var(--cy)}
-@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="resumen"><div class="wrap">
- <h2>Un objeto concreto, no un modelo genérico</h2>
- <div class="three">
-  <div><h3>El reto</h3><p>Convertir un balón Wilson Prestige Junior en una réplica digital fiel y usable: el escaneo con teléfono salió con el papel de apoyo pegado, abolladuras, una cara sin capturar y costuras borrosas.</p></div>
-  <div><h3>Lo que construimos</h3><p>Un modelo limpio a escala real publicado en Sketchfab y, sobre él, una simulación en Unity donde el balón se raspa, se ensucia, pierde aire y se deforma según la superficie, los golpes y el tiempo.</p></div>
-  <div><h3>El resultado</h3><p>Una aplicación instalada en un Meta Quest 3S: coges el balón con las manos, adelantas 1, 10 o 100 sesiones de juego y lo comparas con un balón de referencia que se mantiene nuevo.</p></div>
+<section class="dark say" aria-label="Resumen">
+ <div class="wrap">
+  <p class="big reveal" data-l="es">Escaneamos un balón concreto, no uno genérico, y le dimos una segunda vida digital que se raspa, se ensucia, pierde aire y se deforma igual que el original con cada sesión de juego.</p>
+  <p class="big reveal" data-l="en">We scanned one specific ball, not a generic one, and gave it a second, digital life that scuffs, gets dirty, loses air and deforms like the original with every play session.</p>
+  <dl class="meta">
+   <div><dt><span data-l="es">Equipo</span><span data-l="en">Team</span></dt><dd>Luis Cátala <span data-l="es">y</span><span data-l="en">and</span> Jeffrey Andino</dd></div>
+   <div><dt><span data-l="es">Contexto</span><span data-l="en">Context</span></dt><dd>COMP397S, Modeling and Simulation II, <span data-l="es">diciembre 2026</span><span data-l="en">December 2026</span></dd></div>
+   <div><dt><span data-l="es">Herramientas</span><span data-l="en">Tools</span></dt><dd>Scaniverse, Blender 5.3 + Python, OpenCV, Sketchfab, Unity 6 (URP, OpenXR), Meta Quest 3S</dd></div>
+  </dl>
  </div>
-</div></section>
+</section>
 
 <style>
-.alt{background:var(--panel)}
-.dia{color:var(--ink)}
-.dia svg{display:block;width:100%;height:auto;min-width:780px}
-.dia text{font-family:Barlow,sans-serif;fill:currentColor}
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:end;margin-bottom:44px}
+.head p{margin:0}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+.railbox{position:relative}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(4vw,18px) 18px;scroll-padding:0 max(4vw,18px);scrollbar-width:thin}
+.card{flex:0 0 min(400px,82vw);scroll-snap-align:start;background:var(--paper);border-radius:22px;padding:12px 12px 22px;display:flex;flex-direction:column;border:1px solid var(--ll)}
+.card figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#E2E3DE}
+.card figure img{width:100%;height:100%;object-fit:cover}
+.card figure.fit{background:#D9DBDE}.card figure.fit img{object-fit:contain}
+.card figure.dk{background:#26292D}
+.card .t{display:flex;gap:12px;align-items:baseline;margin:18px 10px 6px}
+.card .n{font-family:"Instrument Serif",serif;font-size:30px;line-height:1;color:var(--lea)}
+.card p{margin:0 10px;font-size:16px;color:#4C4F53}
+.card .tool{margin:auto 10px 0;padding-top:16px;font-size:14px;color:var(--mintd)}
+.rnav{display:flex;gap:8px;justify-content:flex-end;margin:6px max(4vw,18px) 0}
+.rnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--ll);background:var(--paper);font-size:20px;cursor:pointer;color:var(--g)}
+.rnav button:hover{background:var(--g);color:#fff}
 </style>
-<section class="band alt" id="flujo"><div class="wrap">
- <h2>Del teléfono al visor en seis pasos</h2>
- <p>Cada paso deja un archivo que se puede abrir y comprobar. La forma y el color vienen del escaneo: la IA escribió los scripts, pero no inventó el modelo.</p>
- <figure class="dia"><div class="scroll">
-  <svg viewBox="0 0 1180 250" role="img" aria-label="Flujo de trabajo: captura con Scaniverse, malla cerrada y abolladuras en Blender con Python, textura con OpenCV, publicación en Sketchfab, simulación en Unity y aplicación en Meta Quest 3S">
-   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-   <rect x="6" y="20" width="560" height="210" rx="14" fill="none" stroke="currentColor" stroke-opacity=".18"/>
-   <rect x="586" y="20" width="588" height="210" rx="14" fill="var(--cy)" fill-opacity=".08" stroke="var(--cy)" stroke-opacity=".5"/>
-   <text x="24" y="46" font-size="14" font-weight="600" opacity=".7">Modelo 3D (réplica)</text>
-   <text x="604" y="46" font-size="14" font-weight="600" fill="var(--cy)" style="fill:var(--cy)">Gemelo digital</text>
-   <g font-size="13">
-    <g transform="translate(24,66)"><rect width="160" height="132" rx="10" fill="var(--bg)" stroke="currentColor" stroke-opacity=".35"/><text x="14" y="30" font-size="18" font-weight="700">Captura</text><text x="14" y="56">Escaneo con teléfono</text><text x="14" y="74">sobre papel</text><text x="14" y="92">cuadriculado</text><text x="14" y="118" opacity=".7">Scaniverse</text></g>
-    <g transform="translate(212,66)"><rect width="160" height="132" rx="10" fill="var(--bg)" stroke="currentColor" stroke-opacity=".35"/><text x="14" y="30" font-size="18" font-weight="700">Geometría</text><text x="14" y="56">Quitar el papel,</text><text x="14" y="74">malla cerrada, sin</text><text x="14" y="92">abolladuras</text><text x="14" y="118" opacity=".7">Blender + NumPy/SciPy</text></g>
-    <g transform="translate(400,66)"><rect width="150" height="132" rx="10" fill="var(--bg)" stroke="currentColor" stroke-opacity=".35"/><text x="14" y="30" font-size="18" font-weight="700">Textura</text><text x="14" y="56">Panel inferior y</text><text x="14" y="74">costuras rehechas,</text><text x="14" y="92">luz igualada</text><text x="14" y="118" opacity=".7">Python + OpenCV</text></g>
-    <g transform="translate(602,66)"><rect width="160" height="132" rx="10" fill="var(--bg)" stroke="currentColor" stroke-opacity=".35"/><text x="14" y="30" font-size="18" font-weight="700">Publicación</text><text x="14" y="56">OBJ, GLB y visor</text><text x="14" y="74">público en la web</text><text x="14" y="92">y en VR</text><text x="14" y="118" opacity=".7">Sketchfab</text></g>
-    <g transform="translate(790,66)"><rect width="176" height="132" rx="10" fill="var(--bg)" stroke="var(--cy)" stroke-width="1.5"/><text x="14" y="30" font-size="18" font-weight="700">Simulación</text><text x="14" y="56">Malla ligera, 3 estados</text><text x="14" y="74">de desgaste y física</text><text x="14" y="92">de contacto</text><text x="14" y="118" opacity=".7">Unity 6 · URP · C#</text></g>
-    <g transform="translate(994,66)"><rect width="164" height="132" rx="10" fill="var(--bg)" stroke="var(--cy)" stroke-width="1.5"/><text x="14" y="30" font-size="18" font-weight="700">Realidad virtual</text><text x="14" y="56">APK instalada,</text><text x="14" y="74">balón en las manos,</text><text x="14" y="92">panel de control</text><text x="14" y="118" opacity=".7">OpenXR · Quest 3S</text></g>
-   </g>
-   <g stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)" opacity=".7"><line x1="186" y1="132" x2="208" y2="132"/><line x1="374" y1="132" x2="396" y2="132"/><line x1="552" y1="132" x2="598" y2="132"/><line x1="764" y1="132" x2="786" y2="132"/><line x1="968" y1="132" x2="990" y2="132"/></g>
-  </svg></div>
-  <figcaption>Los tres primeros pasos producen la réplica; los tres últimos la convierten en un gemelo que cambia con el uso. Diagrama nuevo para esta página.</figcaption>
- </figure>
-</div></section>
+<section class="sec" id="proceso">
+ <div class="wrap head">
+  <h2><span data-l="es">Del teléfono al visor, en seis pasos.</span><span data-l="en">From phone to headset, in six steps.</span></h2>
+  <p class="lede"><span data-l="es">Cada paso deja un archivo que se puede abrir y comprobar. La forma y el color vienen del escaneo: la IA escribió los scripts, no inventó el modelo.</span><span data-l="en">Every step leaves a file you can open and check. Shape and colour come from the scan: AI wrote the scripts, it did not invent the model.</span></p>
+ </div>
+ <div class="railbox">
+  <div class="rail" id="rail" tabindex="0" aria-label="Pasos del proceso">
+   <article class="card"><figure class="fit"><img src="img/step-capture.webp" alt="" loading="lazy"></figure><div class="t"><span class="n">1</span><h3><span data-l="es">Captura</span><span data-l="en">Capture</span></h3></div><p><span data-l="es">Escaneo con el teléfono, con el balón sobre papel cuadriculado que le da al escáner un patrón fijo de referencia.</span><span data-l="en">Phone scan with the ball on grid paper, which gives the scanner a fixed reference pattern.</span></p><span class="tool">Scaniverse</span></article>
+   <article class="card"><figure class="fit"><img src="img/step-geometry.webp" alt="" loading="lazy"></figure><div class="t"><span class="n">2</span><h3><span data-l="es">Geometría</span><span data-l="en">Geometry</span></h3></div><p><span data-l="es">Fuera el papel, malla cerrada y abolladuras corregidas con el perfil del propio balón.</span><span data-l="en">Paper removed, mesh closed, and dents fixed using the ball's own profile.</span></p><span class="tool">Blender 5.3 + NumPy, SciPy</span></article>
+   <article class="card"><figure class="fit"><img src="img/step-texture.webp" alt="" loading="lazy"></figure><div class="t"><span class="n">3</span><h3><span data-l="es">Textura</span><span data-l="en">Texture</span></h3></div><p><span data-l="es">Panel inferior y costuras rehechas con partes del mismo balón, y la luz fija igualada.</span><span data-l="en">Bottom panel and seams rebuilt from other parts of the same ball, and baked lighting evened out.</span></p><span class="tool">Python + OpenCV</span></article>
+   <article class="card"><figure><img src="img/step-publish.webp" alt="" loading="lazy"></figure><div class="t"><span class="n">4</span><h3><span data-l="es">Publicación</span><span data-l="en">Publishing</span></h3></div><p><span data-l="es">OBJ y GLB comprobados al reimportarlos, y un visor público con modo VR.</span><span data-l="en">OBJ and GLB checked by re-importing them, and a public viewer with VR mode.</span></p><span class="tool">Sketchfab</span></article>
+   <article class="card"><figure><img src="img/step-sim.webp" alt="" loading="lazy"></figure><div class="t"><span class="n">5</span><h3><span data-l="es">Simulación</span><span data-l="en">Simulation</span></h3></div><p><span data-l="es">Malla ligera, tres estados de desgaste y física de contacto que pinta el uso en la GPU.</span><span data-l="en">A light mesh, three wear states and contact physics that paints use on the GPU.</span></p><span class="tool">Unity 6, URP, C#</span></article>
+   <article class="card"><figure><img src="img/step-vr.webp" alt="" loading="lazy"></figure><div class="t"><span class="n">6</span><h3><span data-l="es">Realidad virtual</span><span data-l="en">Virtual reality</span></h3></div><p><span data-l="es">APK instalada en el visor: el balón en las manos y un panel para adelantar el tiempo.</span><span data-l="en">APK installed on the headset: the ball in your hands and a panel to fast-forward time.</span></p><span class="tool">OpenXR, Meta Quest 3S</span></article>
+  </div>
+  <div class="rnav"><button type="button" id="prev" aria-label="Anterior">‹</button><button type="button" id="next" aria-label="Siguiente">›</button></div>
+ </div>
+</section>
 
 <style>
-.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3.5vw,48px);align-items:start;margin-top:clamp(28px,4vw,48px)}
-.row.rev{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}.row.rev>div{order:2}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.img{border-radius:10px;overflow:hidden;background:#d9dbde}
-.note{border-left:3px solid var(--cy);padding:4px 0 4px 14px;font-size:15px;color:var(--mute)}
-@media(max-width:820px){.row,.row.rev{grid-template-columns:minmax(0,1fr)}.row.rev>div{order:0}}
+.white{background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:1px solid var(--ll)}
+.cell{padding:28px 0 40px;border-bottom:1px solid var(--ll)}
+.txt{grid-column:span 4;padding-right:36px}
+.fig{grid-column:span 8;padding-left:36px;border-left:1px solid var(--ll)}
+.full{grid-column:1/-1}
+.media{border-radius:16px;overflow:hidden;background:#DADCDE}
+.note{font-size:15px;color:#5F6266;border-left:2px solid var(--lea);padding-left:12px;margin-top:16px}
+@media(max-width:860px){.txt,.fig{grid-column:1/-1;padding:0}.fig{border-left:0;padding-top:18px}.cell.txt{padding-bottom:0;border-bottom:0}}
+.cmp{position:relative;border-radius:16px;overflow:hidden;background:#1B1C1F;aspect-ratio:16/10;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--mint);transform:translateX(-1px);pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:var(--x,50%);transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--mint);color:#04241B;display:grid;place-items:center;font-size:18px;pointer-events:none;box-shadow:0 0 0 6px rgba(143,245,214,.25)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .lb{position:absolute;bottom:14px;font-size:14px;color:#fff;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:999px}
+.cmp .l1{left:14px}.cmp .l2{right:14px}
 </style>
-<section class="band" id="limpieza"><div class="wrap">
- <h2>Del escaneo crudo a un balón que parece real</h2>
- <p>El escaneo tenía todo lo que hacía falta para reconocer el balón y también todos los problemas típicos de una captura con teléfono. Revisamos cada versión en Blender, señalamos lo que fallaba y corregimos con scripts reproducibles en lugar de esculpir a mano.</p>
-
- <div class="row"><div><h3>Una sola pieza cerrada</h3><p>Se eliminaron las hojas de papel y la malla se reconstruyó como una superficie cerrada, muestreando el escaneo desde el eje del balón. La punta dañada y la cara de abajo, tapada por el papel, se rellenaron con el perfil del propio balón.</p></div>
-  <figure><div class="img"><img src="img/scan-vs-final.webp" width="1800" height="600" alt="Seis vistas del escaneo original con el papel de apoyo, arriba, frente al modelo final, abajo" loading="lazy"></div><figcaption>Escaneo original de Scaniverse (arriba) y modelo final (abajo), desde seis vistas.</figcaption></figure></div>
-
- <div class="row rev"><div><h3>Abolladuras fuera, cordones intactos</h3><p>El perfil del balón se tomó del propio escaneo: la mediana del radio en cada sección, igualada entre las dos mitades. Así se quitaron hundimientos y bultos de hasta ≈5 mm (cambio mediano ≈1,1 mm) sin perder el relieve de los cordones, de hasta ≈2,8 mm.</p><p class="note">Las costuras llevan un surco de 0,8 mm. Esa profundidad es estimada: el escáner no la midió.</p></div>
-  <figure><div class="img"><img src="img/dents.webp" width="1800" height="921" alt="Antes y después de quitar las abolladuras y mapa de colores del cambio de forma" loading="lazy"></div><figcaption>Antes, después y mapa del cambio: azul es abolladura rellenada, rojo es bulto rebajado (escala ±4 mm).</figcaption></figure></div>
-
- <div class="row"><div><h3>La geometría, sin la textura</h3><p>El mismo modelo con y sin textura. En arcilla se ve lo que el color esconde: una superficie limpia, el surco de las costuras y los cordones con su volumen real.</p></div>
-  <figure><div class="pair"><div class="img" style="background:#1c1d20"><img src="img/geo-tex.webp" width="1600" height="1000" alt="Render del balón con su textura" loading="lazy"></div><div class="img" style="background:#1c1d20"><img src="img/geo-clay.webp" width="1600" height="1000" alt="El mismo balón renderizado en arcilla gris, mostrando costuras y relieve de los cordones" loading="lazy"></div></div><figcaption>Renders nuevos del modelo final, con textura y en arcilla, desde el mismo ángulo.</figcaption></figure></div>
-
- <div class="row rev"><div><h3>Una costura que delataba el escaneo</h3><p>En una captura de Blender detectamos que la costura bajo el logo NFL estaba borrosa y con manchas lisas. Se sustituyó por la costura limpia del lado opuesto del mismo balón, alineada sobre la misma línea.</p></div>
-  <figure><div class="img"><img src="img/seam.webp" width="1800" height="622" alt="Costura bajo el logo NFL antes y después de corregir la textura" loading="lazy"></div><figcaption>Antes: costura borrosa. Después: costura y grano del cuero continuos.</figcaption></figure></div>
-
- <div class="row"><div><h3>Lo que es estimado, marcado</h3><p>Cerca del 36 % de la superficie (el panel de abajo, sus dos costuras y una punta) no se escaneó bien. Su color se tomó de otras partes del mismo balón y la luz y sombra que quedaron fijas en la textura se igualaron, sin tocar el grano, los cordones ni los logotipos.</p></div>
-  <figure><div class="img"><img src="img/estimated-color.webp" width="1800" height="343" alt="Seis vistas del balón con las zonas de color estimado en magenta" loading="lazy"></div><figcaption>En magenta, las zonas con color estimado.</figcaption>
-   <div class="img" style="margin-top:14px;background:#000"><img src="img/texture-map.webp" width="1600" height="800" alt="Mapa de textura completo del balón desplegado en UV" loading="lazy"></div><figcaption>La textura final desplegada en UV, de 8192 × 4096 px (aquí reducida).</figcaption></figure></div>
-</div></section>
-
-<style>
-.det{background:#121315;color:#f1ece8}
-.det .pair{gap:12px}.det .img{background:#1c1d20}
-.det figcaption{color:#b9b3ae}
-</style>
-<section class="band det" id="detalle"><div class="wrap">
- <h2>De cerca</h2>
- <p>A 8192 × 4096 px, la textura aguanta un primer plano: se distingue el grano del cuero, los bordes del logotipo y la sombra de cada cordón.</p>
- <figure><div class="pair"><div class="img"><img src="img/macro-laces.webp" width="1600" height="1000" alt="Primer plano de los cordones blancos sobre el cuero" loading="lazy"></div><div class="img"><img src="img/macro-logo.webp" width="1600" height="1000" alt="Primer plano del logotipo Wilson y el escudo NFL sobre el cuero granulado" loading="lazy"></div></div><figcaption>Renders nuevos del modelo publicado, con la misma malla y textura que hay en Sketchfab.</figcaption></figure>
-</div></section>
-
-<style>
-.qa{display:grid;gap:12px;margin-top:8px}
-.qa div{padding:14px 16px;border:1px solid var(--line);border-radius:10px}
-.qa b{display:block;margin-bottom:2px}
-</style>
-<section class="band" id="vr"><div class="wrap">
- <h2>Publicado y probado dentro del visor</h2>
- <div class="row" style="margin-top:8px"><div>
-   <p>El modelo es público en Sketchfab y se abre sin cuenta. Lo abrimos en el navegador del Meta Quest 3S y activamos el modo de realidad virtual del visor.</p>
-   <div class="qa">
-    <div><b>¿Se reconoce?</b>Sí: silueta, paneles, cordones y logotipos identifican el balón de inmediato, y el grano se lee al acercarse.</div>
-    <div><b>¿La escala sirve?</b>Está a tamaño real (26,9 cm), así que se examina como si se tuviera en las manos.</div>
-    <div><b>¿Qué falló?</b>Flota sin una superficie de referencia. Recomendamos añadir un piso o una mesa en la escena para percibir mejor el tamaño.</div>
+<section class="sec white" id="modelo">
+ <div class="wrap">
+  <div class="head">
+   <h2><span data-l="es">Del escaneo crudo a un balón que parece real.</span><span data-l="en">From a raw scan to a ball that looks real.</span></h2>
+   <p class="lede"><span data-l="es">El escaneo tenía todo lo necesario para reconocer el balón y todos los problemas típicos de una captura con teléfono. Revisamos cada versión en Blender y corregimos con scripts reproducibles, no esculpiendo a mano.</span><span data-l="en">The scan had everything needed to recognise the ball, and every typical problem of a phone capture. We reviewed each version in Blender and fixed it with reproducible scripts, not by hand-sculpting.</span></p>
+  </div>
+  <div class="grid">
+   <div class="cell txt"><h3><span data-l="es">Geometría y textura, por separado</span><span data-l="en">Geometry and texture, side by side</span></h3><p><span data-l="es">Arrastra para comparar el mismo modelo con su textura y en arcilla. En arcilla se ve lo que el color esconde: la superficie limpia, el surco de las costuras y los cordones con su volumen escaneado.</span><span data-l="en">Drag to compare the same model with its texture and in clay. Clay shows what colour hides: a clean surface, the seam grooves and the laces with their scanned volume.</span></p></div>
+   <div class="cell fig">
+    <div class="cmp" id="cmp" style="--x:50%">
+     <img src="img/geo-clay.webp" width="1600" height="1000" data-alt-es="El balón en arcilla gris" data-alt-en="The ball in grey clay" alt="El balón en arcilla gris" loading="lazy">
+     <img class="top" src="img/geo-tex.webp" width="1600" height="1000" data-alt-es="El balón con su textura" data-alt-en="The ball with its texture" alt="El balón con su textura" loading="lazy">
+     <span class="bar"></span><span class="knob" aria-hidden="true">⇆</span>
+     <span class="lb l1"><span data-l="es">Textura</span><span data-l="en">Texture</span></span><span class="lb l2"><span data-l="es">Arcilla</span><span data-l="en">Clay</span></span>
+     <input type="range" id="cmpr" min="0" max="100" value="50" data-aria-es="Comparar textura y arcilla" data-aria-en="Compare texture and clay" aria-label="Comparar textura y arcilla">
+    </div>
+    <p class="cap"><span data-l="es">Renders nuevos del modelo final desde el mismo ángulo.</span><span data-l="en">New renders of the final model from the same angle.</span></p>
    </div>
-   <p style="margin-top:16px"><a class="btn p" style="color:#06232a" href="https://skfb.ly/pRpOY">Abrir en Sketchfab</a></p>
+
+   <div class="cell txt"><h3><span data-l="es">Una sola pieza cerrada</span><span data-l="en">One watertight piece</span></h3><p><span data-l="es">Se quitó el papel de apoyo y la malla se reconstruyó como una superficie cerrada, muestreando el escaneo desde el eje del balón. La punta dañada y la cara de abajo se rellenaron con el perfil del propio balón.</span><span data-l="en">The supporting paper was removed and the mesh rebuilt as a closed surface by sampling the scan from the ball's axis. The damaged tip and underside were filled with the ball's own profile.</span></p></div>
+   <div class="cell fig"><div class="media"><img src="img/scan-vs-final.webp" width="1800" height="600" data-alt-es="Seis vistas del escaneo original con el papel, arriba, y del modelo final, abajo" data-alt-en="Six views of the original scan with the paper, top, and the final model, bottom" alt="Seis vistas del escaneo original con el papel, arriba, y del modelo final, abajo" loading="lazy"></div><p class="cap"><span data-l="es">Escaneo original de Scaniverse (arriba) y modelo final (abajo).</span><span data-l="en">Original Scaniverse scan (top) and final model (bottom).</span></p></div>
+
+   <div class="cell txt"><h3><span data-l="es">Abolladuras fuera, cordones intactos</span><span data-l="en">Dents out, laces intact</span></h3><p><span data-l="es">El perfil se tomó del propio escaneo: la mediana del radio en cada sección, igualada entre las dos mitades. Se quitaron hundimientos y bultos de hasta ≈5 mm sin perder el relieve de los cordones, de hasta ≈2,8 mm.</span><span data-l="en">The profile came from the scan itself: the median radius at each cross-section, matched between both halves. Dents and bumps of up to ≈5 mm were removed without losing the laces' relief, up to ≈2.8 mm.</span></p><p class="note"><span data-l="es">El surco de 0,8 mm de las costuras es una estimación: el escáner no lo midió.</span><span data-l="en">The 0.8 mm seam groove is an estimate: the scanner did not measure it.</span></p></div>
+   <div class="cell fig"><div class="media"><img src="img/dents.webp" width="1800" height="921" data-alt-es="Antes y después de quitar las abolladuras, con un mapa de color del cambio" data-alt-en="Before and after removing the dents, with a colour map of the change" alt="Antes y después de quitar las abolladuras, con un mapa de color del cambio" loading="lazy"></div><p class="cap"><span data-l="es">Azul: abolladura rellenada. Rojo: bulto rebajado (escala ±4 mm).</span><span data-l="en">Blue: filled dent. Red: lowered bump (±4 mm scale).</span></p></div>
+
+   <div class="cell txt"><h3><span data-l="es">Una costura que delataba el escaneo</span><span data-l="en">A seam that gave the scan away</span></h3><p><span data-l="es">En una captura de Blender vimos que la costura bajo el logo NFL estaba borrosa. Se sustituyó por la costura limpia del lado opuesto del mismo balón, alineada sobre la misma línea.</span><span data-l="en">A Blender screenshot showed the seam under the NFL logo was blurry. It was replaced by the clean seam from the opposite side of the same ball, aligned on the same line.</span></p></div>
+   <div class="cell fig"><div class="media"><img src="img/seam.webp" width="1800" height="622" data-alt-es="Costura bajo el logo NFL antes y después de corregirla" data-alt-en="Seam under the NFL logo before and after the fix" alt="Costura bajo el logo NFL antes y después de corregirla" loading="lazy"></div><p class="cap"><span data-l="es">Antes: costura borrosa. Después: costura y grano continuos.</span><span data-l="en">Before: blurry seam. After: continuous seam and grain.</span></p></div>
+
+   <div class="cell txt"><h3><span data-l="es">Lo estimado, marcado</span><span data-l="en">What is estimated, marked</span></h3><p><span data-l="es">Cerca del 36 % de la superficie (el panel de abajo, sus dos costuras y una punta) no se escaneó bien. Su color salió de otras partes del mismo balón; el grano, los cordones y los logotipos no se tocaron.</span><span data-l="en">About 36% of the surface (the bottom panel, its two seams and one tip) did not scan well. Its colour came from other parts of the same ball; grain, laces and logos were left untouched.</span></p></div>
+   <div class="cell fig"><div class="media"><img src="img/estimated-color.webp" width="1800" height="343" data-alt-es="Seis vistas del balón con las zonas de color estimado en magenta" data-alt-en="Six views of the ball with estimated-colour areas in magenta" alt="Seis vistas del balón con las zonas de color estimado en magenta" loading="lazy"></div><div class="media" style="margin-top:14px;background:#000"><img src="img/texture-map.webp" width="1600" height="800" data-alt-es="Mapa de textura completo del balón desplegado en UV" data-alt-en="The ball's full UV texture map" alt="Mapa de textura completo del balón desplegado en UV" loading="lazy"></div><p class="cap"><span data-l="es">Arriba, en magenta, el color estimado. Abajo, la textura final de 8192 × 4096 px, reducida.</span><span data-l="en">Top, in magenta, the estimated colour. Bottom, the final 8192 × 4096 px texture, scaled down.</span></p></div>
   </div>
-  <figure><div class="img"><img src="img/quest-sketchfab.webp" width="1600" height="900" alt="El balón visto dentro del Meta Quest 3S en el modo VR de Sketchfab, con el rayo del mando" loading="lazy"></div><figcaption>Captura dentro del Meta Quest 3S, en el modo VR de Sketchfab. Abajo a la derecha, el rayo del mando.</figcaption>
-   <div class="img" style="margin-top:14px;max-width:520px"><img src="img/sketchfab.webp" width="990" height="707" alt="Página del modelo publicada en Sketchfab" loading="lazy"></div><figcaption>La página publicada en Sketchfab.</figcaption></figure>
  </div>
-</div></section>
+</section>
 
 <style>
-.twin{background:linear-gradient(180deg,var(--lea2),#1a0905);color:var(--lace)}
-.twin p{opacity:.92}.twin figcaption{color:#d8c9c1}.twin a{color:var(--cy2)}
-.layers{display:grid;gap:6px;margin:18px 0 8px}
-.ly{display:grid;grid-template-columns:2.2em minmax(0,12em) minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:8px;background:rgba(251,247,242,.07);border:1px solid rgba(251,247,242,.14)}
-.ly i{font-style:normal;font-family:"Barlow Condensed";font-size:22px;color:var(--cy2);text-align:center}
-.ly b{font-weight:600}.ly span{font-size:15px;opacity:.85}
-.ly em{font-style:normal;font-size:13px;padding:3px 9px;border-radius:999px;background:rgba(53,198,218,.18);color:#c9f6fd;white-space:nowrap}
-.ly.prop{border-style:dashed;background:none}.ly.prop em{background:rgba(251,247,242,.12);color:#f1e6df}
-@media(max-width:700px){.ly{grid-template-columns:2em minmax(0,1fr) auto}.ly span{grid-column:2/4}}
-.states{margin:28px 0 0;border-radius:12px;overflow:hidden;background:radial-gradient(80% 120% at 50% 100%,#3a3f45,#202327)}
-.slab{position:relative;height:40px;background:#1e2125;font-family:"Barlow Condensed";font-size:22px;color:#f1ece8}.slab span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
-.tw .dia{color:var(--lace)}
-.tw .dia rect.n{fill:rgba(251,247,242,.06)}
+.macro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#000}
+.macro img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.mtext{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:end;padding-bottom:36px}
+@media(max-width:700px){.macro,.mtext{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band twin tw" id="gemelo"><div class="wrap">
- <h2>El gemelo digital: el balón que envejece con el uso</h2>
- <p>Una réplica solo copia la forma. Un gemelo digital además sigue el estado del objeto. El nuestro tiene siete capas: seis construidas y una propuesta, la conexión con sensores en el balón real.</p>
- <div class="layers" role="list">
-  <div class="ly" role="listitem"><i>1</i><b>Réplica geométrica</b><span>El escaneo limpio a escala real</span><em>Construida</em></div>
-  <div class="ly" role="listitem"><i>2</i><b>Datos del objeto</b><span>Medidas del modelo: 10,60 in de largo, 25,38 y 18,24 in de circunferencia, frente a los rangos NFL</span><em>Construida</em></div>
-  <div class="ly" role="listitem"><i>3</i><b>Estados visuales</b><span>Texturas de nuevo, usado y gastado, y un patrón que decide qué zonas envejecen primero</span><em>Construida</em></div>
-  <div class="ly" role="listitem"><i>4</i><b>Modelo para tiempo real</b><span>27 360 triángulos con tres deformaciones: desinflado, puntas gastadas y aplanado por apoyo</span><em>Construida</em></div>
-  <div class="ly" role="listitem"><i>5</i><b>Simulación de desgaste</b><span>Contactos, golpes y tiempo pintan una máscara de desgaste en la GPU</span><em>Coeficientes estimados</em></div>
-  <div class="ly" role="listitem"><i>6</i><b>Experiencia en VR</b><span>Aplicación en el Meta Quest 3S con panel de control y balón de referencia</span><em>Construida</em></div>
-  <div class="ly prop" role="listitem"><i>7</i><b>Conexión con el balón real</b><span>Sensor de presión y temperatura en la válvula y unidad inercial, por Bluetooth</span><em>Propuesta</em></div>
+<section class="dark" style="padding-top:clamp(72px,9vw,120px)">
+ <div class="wrap mtext">
+  <h2 style="color:#fff"><span data-l="es">De cerca.</span><span data-l="en">Up close.</span></h2>
+  <p class="lede"><span data-l="es">A 8192 × 4096 px la textura aguanta un primer plano: el grano del cuero, el borde del logotipo y la sombra de cada cordón.</span><span data-l="en">At 8192 × 4096 px the texture holds up in close-up: the leather grain, the logo's edge and the shadow of every lace.</span></p>
  </div>
+ <div class="macro">
+  <img src="img/macro-laces.webp" width="1600" height="1000" data-alt-es="Primer plano de los cordones blancos" data-alt-en="Close-up of the white laces" alt="Primer plano de los cordones blancos" loading="lazy">
+  <img src="img/macro-logo.webp" width="1600" height="1000" data-alt-es="Primer plano del logotipo Wilson y el escudo NFL" data-alt-en="Close-up of the Wilson logo and NFL shield" alt="Primer plano del logotipo Wilson y el escudo NFL" loading="lazy">
+ </div>
+</section>
 
- <figure class="states"><img src="img/states.webp" width="2400" height="540" alt="Tres balones lado a lado: nuevo, usado y gastado, cada uno más sucio y deformado" loading="lazy"><div class="slab"><span style="left:23.4%">Nuevo</span><span style="left:50%">Usado</span><span style="left:76.5%">Gastado</span></div></figure>
- <figcaption>Render nuevo de la malla para tiempo real con las tres texturas de estado y las deformaciones de desinflado, puntas y apoyo aplicadas en distinto grado. El estado nuevo sale del escaneo; los otros dos se hicieron con texturas generadas por IA, adaptadas al color del balón.</figcaption>
-
- <h3 style="margin-top:40px;font-size:30px">Cómo se convierte un golpe en desgaste</h3>
- <p>Cada contacto con el suelo, cada golpe y cada hora que pasa entran a la simulación. El desgaste se guarda en una textura con el mismo despliegue UV que el balón, así que cada marca cae justo donde ocurrió.</p>
- <figure class="dia"><div class="scroll">
-  <svg viewBox="0 0 1180 330" role="img" aria-label="Diagrama de la simulación: los eventos de física y el panel alimentan BallWearSimulation, que pinta la máscara de desgaste en la GPU y ajusta la presión; la máscara mezcla tres texturas y la presión mueve tres deformaciones">
-   <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#35c6da"/></marker></defs>
-   <g font-size="13">
-    <text x="10" y="22" font-size="14" font-weight="600" opacity=".75">Entradas</text>
-    <g transform="translate(10,36)"><rect class="n" width="236" height="54" rx="8" stroke="currentColor" stroke-opacity=".35"/><text x="12" y="22" font-weight="700">Rodar o deslizar</text><text x="12" y="41" opacity=".8">césped, sintético, tierra, asfalto</text></g>
-    <g transform="translate(10,100)"><rect class="n" width="236" height="54" rx="8" stroke="currentColor" stroke-opacity=".35"/><text x="12" y="22" font-weight="700">Golpes</text><text x="12" y="41" opacity=".8">impulso mayor de 0,15 N·s</text></g>
-    <g transform="translate(10,164)"><rect class="n" width="236" height="54" rx="8" stroke="currentColor" stroke-opacity=".35"/><text x="12" y="22" font-weight="700">Tiempo y temperatura</text><text x="12" y="41" opacity=".8">fuga de aire, ley de gases ideales</text></g>
-    <g transform="translate(10,228)"><rect class="n" width="236" height="54" rx="8" stroke="currentColor" stroke-opacity=".35"/><text x="12" y="22" font-weight="700">Panel y avance rápido</text><text x="12" y="41" opacity=".8">+1, +10, +100 sesiones</text></g>
-    <g transform="translate(330,108)"><rect width="220" height="104" rx="10" fill="rgba(53,198,218,.14)" stroke="#35c6da" stroke-width="1.6"/><text x="14" y="30" font-size="17" font-weight="700">BallWearSimulation</text><text x="14" y="54" opacity=".85">convierte cada contacto</text><text x="14" y="72" opacity=".85">en desgaste y ajusta</text><text x="14" y="90" opacity=".85">presión y forma</text></g>
-    <g transform="translate(640,40)"><rect class="n" width="250" height="112" rx="10" stroke="currentColor" stroke-opacity=".4"/><text x="14" y="28" font-size="16" font-weight="700">Máscara de desgaste (UV)</text><text x="14" y="52" opacity=".85">R abrasión · G suciedad · B golpes</text><text x="14" y="72" opacity=".85">se pinta en la GPU, hasta 64</text><text x="14" y="90" opacity=".85">contactos por pasada</text></g>
-    <g transform="translate(640,180)"><rect class="n" width="250" height="112" rx="10" stroke="currentColor" stroke-opacity=".4"/><text x="14" y="28" font-size="16" font-weight="700">Presión interna</text><text x="14" y="52" opacity=".85">baja con el tiempo y cambia</text><text x="14" y="72" opacity=".85">con la temperatura; golpes</text><text x="14" y="90" opacity=".85">en las puntas las aplanan</text></g>
-    <g transform="translate(960,40)"><rect class="n" width="208" height="112" rx="10" stroke="currentColor" stroke-opacity=".4"/><text x="14" y="28" font-size="16" font-weight="700">Aspecto</text><text x="14" y="52" opacity=".85">el shader mezcla nuevo,</text><text x="14" y="72" opacity=".85">usado y gastado según</text><text x="14" y="90" opacity=".85">la máscara</text></g>
-    <g transform="translate(960,180)"><rect class="n" width="208" height="112" rx="10" stroke="currentColor" stroke-opacity=".4"/><text x="14" y="28" font-size="16" font-weight="700">Forma</text><text x="14" y="52" opacity=".85">blend shapes: desinflado,</text><text x="14" y="72" opacity=".85">puntas gastadas y</text><text x="14" y="90" opacity=".85">aplanado por apoyo</text></g>
-   </g>
-   <g stroke="#35c6da" stroke-width="1.6" fill="none" marker-end="url(#ar2)">
-    <path d="M248 63 C290 63 290 130 326 140"/><path d="M248 127 C290 127 300 150 326 152"/><path d="M248 191 C290 191 300 170 326 168"/><path d="M248 255 C290 255 290 190 326 182"/>
-    <path d="M552 140 C600 140 600 96 636 96"/><path d="M552 180 C600 180 600 236 636 236"/>
-    <line x1="892" y1="96" x2="956" y2="96"/><line x1="892" y1="236" x2="956" y2="236"/>
-   </g>
-   <g font-size="12" opacity=".85"><text x="900" y="86">mezcla</text><text x="900" y="226">mueve</text></g>
-  </svg></div>
-  <figcaption>Diagrama nuevo, a partir del código del proyecto (WearSurface, BallWearSimulation, WearTimeLapse y los shaders WearPaint y WearComposite). La máscara se guarda entre sesiones.</figcaption>
- </figure>
-
- <div class="row"><div>
-   <h3>Cien sesiones en un clic</h3>
-   <p>El panel simula de golpe 1, 10 o 100 sesiones de juego, cambia la superficie, la presión y la temperatura, y permite volver a inflar o reiniciar el balón. Tras 100 sesiones, el balón simulado está sucio y gastado, con las puntas aplanadas y sin presión, junto al de referencia que sigue nuevo.</p>
-   <p>Aquí la VR aporta algo que una tabla no da: el desgaste aparece repartido en 3D sobre toda la superficie, justo en las zonas que tocaron el suelo, y se puede girar y acercar a la cara.</p>
+<style>
+.vr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.qa{border-top:1px solid var(--ll);margin:20px 0 26px}
+.qa div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--ll);font-size:16px}
+.qa b{font-weight:500}
+@media(max-width:860px){.vr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.qa div{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="sec" id="vr">
+ <div class="wrap vr">
+  <figure style="margin:0"><div class="media" style="border-radius:22px"><img src="img/quest-sketchfab.webp" width="1600" height="900" data-alt-es="El balón dentro del Meta Quest 3S en el modo VR de Sketchfab, con el rayo del mando" data-alt-en="The ball inside the Meta Quest 3S in Sketchfab's VR mode, with the controller ray" alt="El balón dentro del Meta Quest 3S en el modo VR de Sketchfab, con el rayo del mando" loading="lazy"></div><p class="cap"><span data-l="es">Captura dentro del Meta Quest 3S, en el modo VR de Sketchfab.</span><span data-l="en">Capture inside the Meta Quest 3S, in Sketchfab's VR mode.</span></p></figure>
+  <div>
+   <h2><span data-l="es">Publicado y probado dentro del visor.</span><span data-l="en">Published and tested inside the headset.</span></h2>
+   <p class="lede" style="margin-top:18px"><span data-l="es">Es público en Sketchfab y se abre sin cuenta. Lo abrimos en el navegador del Quest 3S con el modo VR del visor.</span><span data-l="en">It is public on Sketchfab and opens without an account. We opened it in the Quest 3S browser using the viewer's VR mode.</span></p>
+   <div class="qa">
+    <div><b><span data-l="es">¿Se reconoce?</span><span data-l="en">Recognisable?</span></b><span><span data-l="es">Sí: silueta, paneles, cordones y logotipos lo identifican al instante.</span><span data-l="en">Yes: silhouette, panels, laces and logos identify it at once.</span></span></div>
+    <div><b><span data-l="es">¿La escala sirve?</span><span data-l="en">Scale?</span></b><span><span data-l="es">Tamaño real, 26,9 cm: se examina como si se tuviera en las manos.</span><span data-l="en">Life size, 26.9 cm: you examine it as if holding it.</span></span></div>
+    <div><b><span data-l="es">¿Qué falló?</span><span data-l="en">What fell short?</span></b><span><span data-l="es">Flota sin referencia. Un piso o una mesa en la escena ayudaría a percibir el tamaño.</span><span data-l="en">It floats with no reference. A floor or table in the scene would help read the size.</span></span></div>
+   </div>
+   <a class="btn d" href="https://skfb.ly/pRpOY"><span data-l="es">Abrir en Sketchfab</span><span data-l="en">Open on Sketchfab</span></a>
   </div>
-  <figure><div class="img"><img src="img/unity-100.webp" width="1304" height="752" alt="Captura en el visor: panel de control de la simulación y dos balones en una mesa, uno gastado y otro nuevo" loading="lazy"></div><figcaption>En el Meta Quest 3S, tras 100 sesiones: el panel indica puntas al 100 % y presión a 0 psi.</figcaption></figure>
  </div>
-</div></section>
+</section>
 
 <style>
-.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;margin-top:10px}
-.next div{border-top:2px solid var(--ink);padding-top:10px}
-@media(max-width:700px){.next{grid-template-columns:minmax(0,1fr)}}
+.layers{border-top:1px solid var(--ld);margin-top:40px}
+.ly{display:grid;grid-template-columns:3em minmax(0,14em) minmax(0,1fr) auto;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--ld)}
+.ly i{font-style:normal;font-family:"Instrument Serif",serif;font-size:26px;color:var(--mint)}
+.ly b{font-weight:500;color:#fff}
+.ly span{color:#A9ACB0;font-size:16px}
+.ly em{font-style:normal;font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(143,245,214,.14);color:var(--mint);white-space:nowrap}
+.ly em.est{background:rgba(196,110,82,.2);color:#F0B49E}
+.ly.prop em{background:none;border:1px dashed rgba(255,255,255,.4);color:#D9DBDE}
+.ly.prop i{color:#6F7276}
+@media(max-width:760px){.ly{grid-template-columns:2.2em minmax(0,1fr);gap:6px 12px}.ly span,.ly em{grid-column:2}.ly em{justify-self:start;margin-top:4px}}
+.states{margin-top:56px;border-radius:22px;overflow:hidden;background:#1E2125}
+.slab{position:relative;height:46px;background:#1E2125;color:#EDEEEA;font-size:16px}
+.slab span{position:absolute;top:8px;transform:translateX(-50%);white-space:nowrap}
+.diag{margin-top:72px}
+.diag .scroll{overflow-x:auto}
+.diag svg{display:block;width:100%;height:auto;min-width:780px;color:#EDEEEA}
+.diag text{font-family:Geist,sans-serif;fill:currentColor}
+.sim{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:80px}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="siguiente"><div class="wrap">
- <h2>Lo que falta para un gemelo funcional</h2>
- <p>Hoy el ritmo de desgaste, la fuga de aire y las deformaciones son estimaciones elegidas para que el resultado sea plausible. Esto es lo que lo convertiría en un gemelo calibrado:</p>
- <div class="next">
-  <div><h3>Medir</h3><p>Masa, presión de inflado y rigidez del cuero, con báscula, manómetro y una prueba de rebote. Las medidas de tamaño ya salen del modelo.</p></div>
-  <div><h3>Calibrar</h3><p>Volver a escanear el balón tras varias sesiones reales y ajustar los coeficientes hasta que el desgaste simulado coincida con el real.</p></div>
-  <div><h3>Conectar</h3><p>Un sensor de presión y temperatura en la válvula y una unidad inercial dentro del balón, enviando datos por Bluetooth en lugar del panel.</p></div>
-  <div><h3>Simular el pase</h3><p>Con la velocidad y el giro medidos, calcular la trayectoria de un pase en espiral. La aplicación ya incluye una aproximación sencilla del vuelo, aún sin datos reales.</p></div>
+<section class="sec dark" id="gemelo">
+ <div class="wrap">
+  <div class="head">
+   <h2 style="color:#fff"><span data-l="es">El gemelo digital: un balón que envejece con el uso.</span><span data-l="en">The digital twin: a ball that ages with use.</span></h2>
+   <p class="lede"><span data-l="es">Una réplica copia la forma. Un gemelo además sigue el estado del objeto. El nuestro tiene siete capas: seis construidas y una propuesta.</span><span data-l="en">A replica copies the shape. A twin also tracks the object's condition. Ours has seven layers: six built and one proposed.</span></p>
+  </div>
+  <div class="layers" role="list">
+   <div class="ly" role="listitem"><i>1</i><b><span data-l="es">Réplica geométrica</span><span data-l="en">Geometric replica</span></b><span><span data-l="es">El escaneo limpio a escala real</span><span data-l="en">The clean scan at real scale</span></span><em><span data-l="es">Construida</span><span data-l="en">Built</span></em></div>
+   <div class="ly" role="listitem"><i>2</i><b><span data-l="es">Datos del objeto</span><span data-l="en">Object data</span></b><span><span data-l="es">10,60 in de largo; 25,38 y 18,24 in de circunferencia, frente a los rangos NFL</span><span data-l="en">10.60 in long; 25.38 and 18.24 in circumference, against NFL ranges</span></span><em><span data-l="es">Construida</span><span data-l="en">Built</span></em></div>
+   <div class="ly" role="listitem"><i>3</i><b><span data-l="es">Estados visuales</span><span data-l="en">Visual states</span></b><span><span data-l="es">Nuevo, usado y gastado, y un patrón que decide qué envejece primero</span><span data-l="en">New, used and worn, plus a pattern that decides what ages first</span></span><em><span data-l="es">Construida</span><span data-l="en">Built</span></em></div>
+   <div class="ly" role="listitem"><i>4</i><b><span data-l="es">Modelo para tiempo real</span><span data-l="en">Real-time model</span></b><span><span data-l="es">27 360 triángulos con desinflado, puntas gastadas y aplanado por apoyo</span><span data-l="en">27,360 triangles with deflation, worn tips and flattening where it rests</span></span><em><span data-l="es">Construida</span><span data-l="en">Built</span></em></div>
+   <div class="ly" role="listitem"><i>5</i><b><span data-l="es">Simulación de desgaste</span><span data-l="en">Wear simulation</span></b><span><span data-l="es">Contactos, golpes y tiempo pintan una máscara de desgaste en la GPU</span><span data-l="en">Contacts, impacts and time paint a wear mask on the GPU</span></span><em class="est"><span data-l="es">Coeficientes estimados</span><span data-l="en">Estimated coefficients</span></em></div>
+   <div class="ly" role="listitem"><i>6</i><b><span data-l="es">Experiencia en VR</span><span data-l="en">VR experience</span></b><span><span data-l="es">App en el Quest 3S con panel de control y balón de referencia</span><span data-l="en">Quest 3S app with a control panel and a reference ball</span></span><em><span data-l="es">Construida</span><span data-l="en">Built</span></em></div>
+   <div class="ly prop" role="listitem"><i>7</i><b><span data-l="es">Conexión con el balón real</span><span data-l="en">Link to the real ball</span></b><span><span data-l="es">Sensor de presión y temperatura en la válvula y unidad inercial, por Bluetooth</span><span data-l="en">Pressure and temperature sensor in the valve plus an inertial unit, over Bluetooth</span></span><em><span data-l="es">Propuesta</span><span data-l="en">Proposed</span></em></div>
+  </div>
+
+  <figure class="states" style="margin-left:0;margin-right:0"><img src="img/states.webp" width="2400" height="540" data-alt-es="Tres balones lado a lado: nuevo, usado y gastado" data-alt-en="Three balls side by side: new, used and worn" alt="Tres balones lado a lado: nuevo, usado y gastado" loading="lazy"><div class="slab"><span style="left:23.4%"><span data-l="es">Nuevo</span><span data-l="en">New</span></span><span style="left:50%"><span data-l="es">Usado</span><span data-l="en">Used</span></span><span style="left:76.5%"><span data-l="es">Gastado</span><span data-l="en">Worn</span></span></div></figure>
+  <p class="cap"><span data-l="es">Render nuevo de la malla para tiempo real. El estado nuevo sale del escaneo; usado y gastado usan texturas generadas por IA, adaptadas al color del balón.</span><span data-l="en">New render of the real-time mesh. The new state comes from the scan; used and worn use AI-generated textures matched to the ball's colour.</span></p>
+
+  <div class="diag">
+   <h3 style="font-size:28px;font-weight:400;color:#fff;margin-bottom:10px"><span data-l="es">Cómo un golpe se convierte en desgaste</span><span data-l="en">How an impact becomes wear</span></h3>
+   <p class="lede"><span data-l="es">El desgaste se guarda en una textura con el mismo despliegue UV que el balón, así que cada marca cae justo donde ocurrió.</span><span data-l="en">Wear is stored in a texture with the ball's own UV layout, so each mark lands exactly where it happened.</span></p>
+   <div class="scroll">
+    <svg viewBox="0 0 1180 320" role="img" data-aria-es="Los eventos de física y el panel alimentan BallWearSimulation, que pinta la máscara de desgaste y ajusta la presión; la máscara mezcla tres texturas y la presión mueve tres deformaciones" data-aria-en="Physics events and the panel feed BallWearSimulation, which paints the wear mask and adjusts pressure; the mask blends three textures and pressure drives three deformations" aria-label="Los eventos de física y el panel alimentan BallWearSimulation, que pinta la máscara de desgaste y ajusta la presión; la máscara mezcla tres texturas y la presión mueve tres deformaciones">
+     <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8FF5D6"/></marker></defs>
+     <g fill="none" stroke="rgba(255,255,255,.28)">
+      <rect x="10" y="30" width="236" height="54" rx="10"/><rect x="10" y="96" width="236" height="54" rx="10"/><rect x="10" y="162" width="236" height="54" rx="10"/><rect x="10" y="228" width="236" height="54" rx="10"/>
+      <rect x="640" y="34" width="250" height="112" rx="12"/><rect x="640" y="174" width="250" height="112" rx="12"/><rect x="960" y="34" width="208" height="112" rx="12"/><rect x="960" y="174" width="208" height="112" rx="12"/>
+     </g>
+     <rect x="330" y="104" width="220" height="104" rx="14" fill="rgba(143,245,214,.1)" stroke="#8FF5D6" stroke-width="1.5"/>
+     <g stroke="#8FF5D6" stroke-width="1.5" fill="none" marker-end="url(#ar)"><path d="M248 57 C290 57 290 130 326 138"/><path d="M248 123 C290 123 300 148 326 150"/><path d="M248 189 C290 189 300 166 326 166"/><path d="M248 255 C290 255 290 186 326 178"/><path d="M552 138 C600 138 600 90 636 90"/><path d="M552 176 C600 176 600 230 636 230"/><line x1="892" y1="90" x2="956" y2="90"/><line x1="892" y1="230" x2="956" y2="230"/></g>
+     <text x="356" y="140" font-size="17" font-weight="500">BallWearSimulation</text>
+     <g font-size="13" data-l="es">
+      <text x="24" y="54" font-weight="500">Rodar o deslizar</text><text x="24" y="73" opacity=".7">césped, sintético, tierra, asfalto</text>
+      <text x="24" y="120" font-weight="500">Golpes</text><text x="24" y="139" opacity=".7">impulso mayor de 0,15 N·s</text>
+      <text x="24" y="186" font-weight="500">Tiempo y temperatura</text><text x="24" y="205" opacity=".7">fuga de aire, ley de gases ideales</text>
+      <text x="24" y="252" font-weight="500">Panel y avance rápido</text><text x="24" y="271" opacity=".7">+1, +10, +100 sesiones</text>
+      <text x="356" y="164" opacity=".75">convierte cada contacto en</text><text x="356" y="182" opacity=".75">desgaste, presión y forma</text>
+      <text x="656" y="62" font-size="15" font-weight="500">Máscara de desgaste (UV)</text><text x="656" y="86" opacity=".75">R abrasión · G suciedad · B golpes</text><text x="656" y="106" opacity=".75">pintada en la GPU, hasta 64</text><text x="656" y="124" opacity=".75">contactos por pasada</text>
+      <text x="656" y="202" font-size="15" font-weight="500">Presión interna</text><text x="656" y="226" opacity=".75">baja con el tiempo y cambia</text><text x="656" y="246" opacity=".75">con la temperatura; los golpes</text><text x="656" y="264" opacity=".75">en las puntas las aplanan</text>
+      <text x="976" y="62" font-size="15" font-weight="500">Aspecto</text><text x="976" y="86" opacity=".75">el shader mezcla nuevo,</text><text x="976" y="106" opacity=".75">usado y gastado según</text><text x="976" y="124" opacity=".75">la máscara</text>
+      <text x="976" y="202" font-size="15" font-weight="500">Forma</text><text x="976" y="226" opacity=".75">desinflado, puntas</text><text x="976" y="246" opacity=".75">gastadas y aplanado</text><text x="976" y="264" opacity=".75">por apoyo</text>
+      <text x="900" y="80" font-size="12" opacity=".8">mezcla</text><text x="900" y="220" font-size="12" opacity=".8">mueve</text>
+     </g>
+     <g font-size="13" data-l="en">
+      <text x="24" y="54" font-weight="500">Rolling or sliding</text><text x="24" y="73" opacity=".7">grass, turf, dirt, asphalt</text>
+      <text x="24" y="120" font-weight="500">Impacts</text><text x="24" y="139" opacity=".7">impulse above 0.15 N·s</text>
+      <text x="24" y="186" font-weight="500">Time and temperature</text><text x="24" y="205" opacity=".7">air leak, ideal gas law</text>
+      <text x="24" y="252" font-weight="500">Panel and fast-forward</text><text x="24" y="271" opacity=".7">+1, +10, +100 sessions</text>
+      <text x="356" y="164" opacity=".75">turns every contact into</text><text x="356" y="182" opacity=".75">wear, pressure and shape</text>
+      <text x="656" y="62" font-size="15" font-weight="500">Wear mask (UV)</text><text x="656" y="86" opacity=".75">R abrasion · G dirt · B impacts</text><text x="656" y="106" opacity=".75">painted on the GPU, up to 64</text><text x="656" y="124" opacity=".75">contacts per pass</text>
+      <text x="656" y="202" font-size="15" font-weight="500">Internal pressure</text><text x="656" y="226" opacity=".75">drops over time and shifts</text><text x="656" y="246" opacity=".75">with temperature; impacts</text><text x="656" y="264" opacity=".75">on the tips flatten them</text>
+      <text x="976" y="62" font-size="15" font-weight="500">Look</text><text x="976" y="86" opacity=".75">the shader blends new,</text><text x="976" y="106" opacity=".75">used and worn following</text><text x="976" y="124" opacity=".75">the mask</text>
+      <text x="976" y="202" font-size="15" font-weight="500">Shape</text><text x="976" y="226" opacity=".75">deflation, worn tips</text><text x="976" y="246" opacity=".75">and flattening where</text><text x="976" y="264" opacity=".75">it rests</text>
+      <text x="900" y="80" font-size="12" opacity=".8">blends</text><text x="900" y="220" font-size="12" opacity=".8">drives</text>
+     </g>
+    </svg>
+   </div>
+   <p class="cap"><span data-l="es">Diagrama hecho a partir del código del proyecto: WearSurface, BallWearSimulation, WearTimeLapse y los shaders WearPaint y WearComposite.</span><span data-l="en">Diagram based on the project's code: WearSurface, BallWearSimulation, WearTimeLapse and the WearPaint and WearComposite shaders.</span></p>
+  </div>
+
+  <div class="sim">
+   <div>
+    <h3 style="font-size:28px;font-weight:400;color:#fff;margin-bottom:12px"><span data-l="es">Cien sesiones en un clic</span><span data-l="en">A hundred sessions in one click</span></h3>
+    <p style="color:#B9BCC0"><span data-l="es">El panel simula 1, 10 o 100 sesiones de golpe, cambia superficie, presión y temperatura, y permite inflar o reiniciar el balón. Tras 100 sesiones queda sucio, con las puntas aplanadas y sin presión, junto a un balón de referencia que sigue nuevo.</span><span data-l="en">The panel simulates 1, 10 or 100 sessions at once, changes surface, pressure and temperature, and can re-inflate or reset the ball. After 100 sessions it is dirty, with flattened tips and no pressure, next to a reference ball that is still new.</span></p>
+    <p style="color:#B9BCC0"><span data-l="es">Aquí la VR aporta lo que una tabla no da: el desgaste aparece en 3D justo donde el balón tocó el suelo, y lo puedes girar y acercar a la cara.</span><span data-l="en">This is what VR adds over a table: wear appears in 3D exactly where the ball touched the ground, and you can turn it and bring it up to your face.</span></p>
+   </div>
+   <figure style="margin:0"><div class="media" style="border-radius:22px"><img src="img/unity-100.webp" width="1304" height="752" data-alt-es="En el visor: panel de control y dos balones en una mesa, uno gastado y otro nuevo" data-alt-en="In the headset: control panel and two balls on a table, one worn and one new" alt="En el visor: panel de control y dos balones en una mesa, uno gastado y otro nuevo" loading="lazy"></div><p class="cap"><span data-l="es">En el Meta Quest 3S tras 100 sesiones: puntas al 100 % y presión a 0 psi.</span><span data-l="en">On the Meta Quest 3S after 100 sessions: tips at 100% and pressure at 0 psi.</span></p></figure>
+  </div>
  </div>
-</div></section>
+</section>
 
 <style>
-.tools{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
-.tools th,.tools td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-.tools th{font-weight:600;color:var(--mute);font-size:14px}
-.tools td:first-child{font-weight:600;white-space:nowrap}
-@media(max-width:600px){.tools{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{border:0;padding:3px 0}.stack td:first-child{font-size:16px}}
+.next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:12px}
+.next div{border-top:1px solid var(--g);padding-top:16px}
+.next h3{margin-bottom:8px}
+.next p{font-size:16px;color:#4C4F53}
+@media(max-width:900px){.next{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.next{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band alt" id="ia"><div class="wrap">
- <h2>Herramientas y uso de IA</h2>
- <p>El proyecto se hizo con asistentes de IA, y revisamos todo lo que produjeron. La forma del balón y el color del estado nuevo vienen del escaneo; la IA no generó el modelo a partir de texto.</p>
- <div class="scroll"><table class="tools stack">
-  <thead><tr><th>Herramienta</th><th>Para qué</th></tr></thead>
-  <tbody>
-   <tr><td>Scaniverse</td><td>Escaneo del balón con el teléfono</td></tr>
-   <tr><td>Blender 5.3 + Python</td><td>Limpieza de la malla, abolladuras, exportación y malla ligera para tiempo real</td></tr>
-   <tr><td>OpenCV</td><td>Reparación de la textura y corrección de la luz</td></tr>
-   <tr><td>Sketchfab</td><td>Publicación del modelo y vista en VR desde el navegador</td></tr>
-   <tr><td>Unity 6, URP, OpenXR</td><td>Simulación de desgaste, shaders, física y compilación para Android</td></tr>
-   <tr><td>Meta Quest 3S</td><td>Pruebas en el visor</td></tr>
-   <tr><td>ChatGPT</td><td>Dataset de medidas y estados de desgaste, y prompt engineering</td></tr>
-   <tr><td>Gemini</td><td>Texturas de desgaste del dataset e imágenes de referencia</td></tr>
-   <tr><td>Claude</td><td>Scripts de Python, código C# y shaders, publicación e instalación en el visor, documentación</td></tr>
-  </tbody>
- </table></div>
- <p style="margin-top:18px">Nuestro trabajo fue elegir el objeto, preparar y hacer el escaneo, revisar cada versión, detectar los defectos (las abolladuras y la costura borrosa), decidir cómo debía verse el resultado, probarlo en el visor y documentarlo.</p>
-</div></section>
+<section class="sec" id="siguiente">
+ <div class="wrap">
+  <div class="head">
+   <h2><span data-l="es">Lo que falta para un gemelo calibrado.</span><span data-l="en">What a calibrated twin still needs.</span></h2>
+   <p class="lede"><span data-l="es">Hoy el ritmo de desgaste, la fuga de aire y las deformaciones son estimaciones elegidas para verse plausibles.</span><span data-l="en">Today the wear rate, air leak and deformations are estimates chosen to look plausible.</span></p>
+  </div>
+  <div class="next">
+   <div><h3><span data-l="es">Medir</span><span data-l="en">Measure</span></h3><p><span data-l="es">Masa, presión de inflado y rigidez del cuero, con báscula, manómetro y una prueba de rebote.</span><span data-l="en">Mass, inflation pressure and leather stiffness, with a scale, a gauge and a bounce test.</span></p></div>
+   <div><h3><span data-l="es">Calibrar</span><span data-l="en">Calibrate</span></h3><p><span data-l="es">Reescanear tras sesiones reales y ajustar los coeficientes hasta que el desgaste simulado coincida.</span><span data-l="en">Re-scan after real sessions and tune the coefficients until simulated wear matches.</span></p></div>
+   <div><h3><span data-l="es">Conectar</span><span data-l="en">Connect</span></h3><p><span data-l="es">Sensor de presión y temperatura en la válvula y unidad inercial dentro del balón, por Bluetooth.</span><span data-l="en">A pressure and temperature sensor in the valve and an inertial unit inside the ball, over Bluetooth.</span></p></div>
+   <div><h3><span data-l="es">Simular el pase</span><span data-l="en">Simulate the pass</span></h3><p><span data-l="es">Con velocidad y giro medidos, calcular la trayectoria de un pase en espiral. Ya hay una aproximación sin datos reales.</span><span data-l="en">With measured speed and spin, compute a spiral pass. A first approximation exists, still without real data.</span></p></div>
+  </div>
+ </div>
+</section>
 
 <style>
-footer{background:var(--lea2);color:var(--lace);font-size:15px}
-footer .cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px}
-footer a{color:var(--cy2)}
-footer p{opacity:.85}
+.tools{width:100%;border-collapse:collapse;font-size:16px}
+.tools th,.tools td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--ll);vertical-align:top}
+.tools th{font-weight:400;color:var(--mist);font-size:14px}
+.tools td:first-child{font-weight:500;white-space:nowrap;width:30%}
+.tools tr.ai td:first-child{color:var(--mintd)}
+@media(max-width:600px){.tools thead{display:none}.tools tr{display:grid;padding:10px 0;border-bottom:1px solid var(--ll)}.tools td{border:0;padding:2px 0;width:auto}}
 </style>
-<footer class="band"><div class="wrap cols">
- <div><h3 style="font-size:28px">Luis A. Cátala García</h3><p>Proyecto en equipo con Jeffrey Andino · COMP397S, Modeling and Simulation II</p></div>
- <div><p><a href="https://www.linkedin.com/in/luis-a-catala-garcia-3a55a2196/">LinkedIn</a> · <a href="https://github.com/Static-V01D">GitHub</a> · <a href="https://skfb.ly/pRpOY">Modelo en Sketchfab</a></p><p style="font-size:13px;max-width:52ch">Wilson y NFL son marcas registradas de sus dueños. El modelo es un escaneo de un balón propio con fines académicos.</p></div>
-</div></footer>
+<section class="sec white" id="ia">
+ <div class="wrap">
+  <div class="head">
+   <h2><span data-l="es">Herramientas y uso de IA.</span><span data-l="en">Tools and use of AI.</span></h2>
+   <p class="lede"><span data-l="es">Usamos asistentes de IA y revisamos todo lo que produjeron. La forma y el color del estado nuevo vienen del escaneo; la IA no generó el modelo a partir de texto.</span><span data-l="en">We used AI assistants and reviewed everything they produced. The shape and new-state colour come from the scan; AI did not generate the model from text.</span></p>
+  </div>
+  <div style="overflow-x:auto"><table class="tools">
+   <thead><tr><th><span data-l="es">Herramienta</span><span data-l="en">Tool</span></th><th><span data-l="es">Para qué</span><span data-l="en">Used for</span></th></tr></thead>
+   <tbody>
+    <tr><td>Scaniverse</td><td><span data-l="es">Escaneo del balón con el teléfono</span><span data-l="en">Scanning the ball with a phone</span></td></tr>
+    <tr><td>Blender 5.3 + Python</td><td><span data-l="es">Limpieza, abolladuras, exportación y malla ligera para tiempo real</span><span data-l="en">Cleanup, dent removal, export and the light real-time mesh</span></td></tr>
+    <tr><td>OpenCV</td><td><span data-l="es">Reparación de la textura y corrección de la luz</span><span data-l="en">Texture repair and lighting correction</span></td></tr>
+    <tr><td>Sketchfab</td><td><span data-l="es">Publicación y vista en VR desde el navegador</span><span data-l="en">Publishing and VR viewing from the browser</span></td></tr>
+    <tr><td>Unity 6, URP, OpenXR</td><td><span data-l="es">Simulación de desgaste, shaders, física y compilación para Android</span><span data-l="en">Wear simulation, shaders, physics and Android builds</span></td></tr>
+    <tr><td>Meta Quest 3S</td><td><span data-l="es">Pruebas en el visor</span><span data-l="en">Testing in the headset</span></td></tr>
+    <tr class="ai"><td>ChatGPT</td><td><span data-l="es">Dataset de medidas y estados de desgaste, y prompt engineering</span><span data-l="en">Measurement and wear-state dataset, and prompt engineering</span></td></tr>
+    <tr class="ai"><td>Gemini</td><td><span data-l="es">Texturas de desgaste del dataset e imágenes de referencia</span><span data-l="en">The dataset's wear textures and reference images</span></td></tr>
+    <tr class="ai"><td>Claude</td><td><span data-l="es">Scripts de Python, código C# y shaders, publicación, instalación en el visor y documentación</span><span data-l="en">Python scripts, C# code and shaders, publishing, headset install and documentation</span></td></tr>
+   </tbody>
+  </table></div>
+  <p style="margin-top:22px;max-width:70ch"><span data-l="es">Nuestro trabajo: elegir el objeto, preparar y hacer el escaneo, revisar cada versión, detectar los defectos, decidir cómo debía verse el resultado, probarlo en el visor y documentarlo.</span><span data-l="en">Our part: choosing the object, setting up and running the scan, reviewing every version, spotting the defects, deciding how the result should look, testing it in the headset and documenting it.</span></p>
+ </div>
+</section>
+
+<style>
+.foot{padding:clamp(80px,10vw,130px) 0 40px}
+.foot .big{font-weight:300;font-size:clamp(40px,7vw,104px);line-height:1;letter-spacing:-.035em;color:#fff;margin:0 0 36px}
+.fl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:56px}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid var(--ld);padding-top:20px;font-size:14px;color:#8C8F94}
+</style>
+<footer class="dark foot">
+ <div class="wrap">
+  <p class="big">Luis A. Cátala García</p>
+  <div class="fl"><a class="btn m" href="https://www.linkedin.com/in/luis-a-catala-garcia-3a55a2196/">LinkedIn</a><a class="btn o" href="https://github.com/Static-V01D">GitHub</a><a class="btn o" href="https://skfb.ly/pRpOY">Sketchfab</a></div>
+  <div class="fbot"><span><span data-l="es">Proyecto en equipo con Jeffrey Andino, COMP397S Modeling and Simulation II.</span><span data-l="en">Team project with Jeffrey Andino, COMP397S Modeling and Simulation II.</span></span><span><span data-l="es">Wilson y NFL son marcas de sus dueños. Escaneo de un balón propio con fines académicos.</span><span data-l="en">Wilson and NFL are trademarks of their owners. A scan of our own ball, for academic use.</span></span></div>
+ </div>
+</footer>
+
 <script>
 {
-const T={"Balón Wilson gemelo digital": "Wilson football digital twin", "Un balón real, escaneado y convertido en": "A real football, scanned and turned into a", "gemelo digital": "digital twin", "Escaneamos un balón Wilson con un teléfono, reconstruimos su malla y su textura con Python en Blender, lo publicamos en Sketchfab y construimos en Unity una simulación de cómo se desgasta con el uso, que se juega con las manos en un Meta Quest 3S.": "We scanned a Wilson football with a phone, rebuilt its mesh and texture with Python in Blender, published it on Sketchfab, and built a Unity simulation of how it wears with use, which you hold in your hands on a Meta Quest 3S.", "Equipo": "Team", "Luis Cátala y Jeffrey Andino": "Luis Cátala and Jeffrey Andino", "Contexto": "Context", "COMP397S, Modeling and Simulation II · diciembre 2026": "COMP397S, Modeling and Simulation II · December 2026", "Herramientas": "Tools", "Ver el modelo en 3D": "View the 3D model", "Ver la simulación": "See the simulation", "Cordones con su relieve escaneado": "Laces keep their scanned relief", "Textura de 8192 × 4096 px": "8192 × 4096 px texture", "Escala real: 26,9 cm": "Real scale: 26.9 cm", "triángulos, una sola pieza cerrada": "triangles, one watertight piece", "abolladuras corregidas (mediana 1,1 mm)": "dents corrected (median 1.1 mm)", "triángulos en la malla para VR": "triangles in the VR mesh", "estados de desgaste mezclados en tiempo real": "wear states blended in real time", "líneas de C# y shaders en Unity": "lines of C# and shaders in Unity", "Resumen": "Overview", "Flujo de trabajo": "Workflow", "Escaneo y limpieza": "Scan and cleanup", "Detalle": "Detail", "Sketchfab y VR": "Sketchfab and VR", "Gemelo digital": "Digital twin", "Siguientes pasos": "Next steps", "Herramientas e IA": "Tools and AI", "Un objeto concreto, no un modelo genérico": "One specific object, not a generic model", "El reto": "The challenge", "Convertir un balón Wilson Prestige Junior en una réplica digital fiel y usable: el escaneo con teléfono salió con el papel de apoyo pegado, abolladuras, una cara sin capturar y costuras borrosas.": "Turn a Wilson Prestige Junior football into a faithful, usable digital replica. The phone scan came out with the paper it sat on fused to it, dents, one side never captured and blurry seams.", "Lo que construimos": "What we built", "Un modelo limpio a escala real publicado en Sketchfab y, sobre él, una simulación en Unity donde el balón se raspa, se ensucia, pierde aire y se deforma según la superficie, los golpes y el tiempo.": "A clean, real-scale model published on Sketchfab and, on top of it, a Unity simulation where the ball scuffs, gets dirty, loses air and deforms depending on the surface, impacts and time.", "El resultado": "The result", "Una aplicación instalada en un Meta Quest 3S: coges el balón con las manos, adelantas 1, 10 o 100 sesiones de juego y lo comparas con un balón de referencia que se mantiene nuevo.": "An app installed on a Meta Quest 3S: you pick the ball up with your hands, fast-forward 1, 10 or 100 play sessions and compare it with a reference ball that stays new.", "Del teléfono al visor en seis pasos": "From phone to headset in six steps", "Cada paso deja un archivo que se puede abrir y comprobar. La forma y el color vienen del escaneo: la IA escribió los scripts, pero no inventó el modelo.": "Every step leaves a file you can open and check. The shape and colour come from the scan: AI wrote the scripts, but it did not invent the model.", "Modelo 3D (réplica)": "3D model (replica)", "Captura": "Capture", "Escaneo con teléfono": "Phone scan", "sobre papel": "on grid", "cuadriculado": "paper", "Geometría": "Geometry", "Quitar el papel,": "Remove the paper,", "malla cerrada, sin": "watertight mesh,", "abolladuras": "no dents", "Textura": "Texture", "Panel inferior y": "Bottom panel and", "costuras rehechas,": "seams rebuilt,", "luz igualada": "lighting evened out", "Publicación": "Publishing", "OBJ, GLB y visor": "OBJ, GLB and a", "público en la web": "public web viewer", "y en VR": "with VR mode", "Simulación": "Simulation", "Malla ligera, 3 estados": "Light mesh, 3 wear", "de desgaste y física": "states and contact", "de contacto": "physics", "Realidad virtual": "Virtual reality", "APK instalada,": "APK installed,", "balón en las manos,": "ball in your hands,", "panel de control": "control panel", "Los tres primeros pasos producen la réplica; los tres últimos la convierten en un gemelo que cambia con el uso. Diagrama nuevo para esta página.": "The first three steps produce the replica; the last three turn it into a twin that changes with use. New diagram made for this page.", "Del escaneo crudo a un balón que parece real": "From a raw scan to a ball that looks real", "El escaneo tenía todo lo que hacía falta para reconocer el balón y también todos los problemas típicos de una captura con teléfono. Revisamos cada versión en Blender, señalamos lo que fallaba y corregimos con scripts reproducibles en lugar de esculpir a mano.": "The scan had everything needed to recognise the ball, and every typical problem of a phone capture too. We reviewed each version in Blender, flagged what was wrong and fixed it with reproducible scripts instead of sculpting by hand.", "Una sola pieza cerrada": "One watertight piece", "Se eliminaron las hojas de papel y la malla se reconstruyó como una superficie cerrada, muestreando el escaneo desde el eje del balón. La punta dañada y la cara de abajo, tapada por el papel, se rellenaron con el perfil del propio balón.": "The paper sheets were removed and the mesh was rebuilt as a closed surface by sampling the scan from the ball's axis. The damaged tip and the underside, hidden by the paper, were filled in with the ball's own profile.", "Escaneo original de Scaniverse (arriba) y modelo final (abajo), desde seis vistas.": "Original Scaniverse scan (top) and final model (bottom), from six views.", "Abolladuras fuera, cordones intactos": "Dents out, laces intact", "El perfil del balón se tomó del propio escaneo: la mediana del radio en cada sección, igualada entre las dos mitades. Así se quitaron hundimientos y bultos de hasta ≈5 mm (cambio mediano ≈1,1 mm) sin perder el relieve de los cordones, de hasta ≈2,8 mm.": "The ball's profile was taken from the scan itself: the median radius at each cross-section, matched between both halves. That removed dents and bumps of up to ≈5 mm (median change ≈1.1 mm) without losing the laces' relief, up to ≈2.8 mm.", "Las costuras llevan un surco de 0,8 mm. Esa profundidad es estimada: el escáner no la midió.": "The seams have a 0.8 mm groove. That depth is an estimate: the scanner did not measure it.", "Antes, después y mapa del cambio: azul es abolladura rellenada, rojo es bulto rebajado (escala ±4 mm).": "Before, after and a map of the change: blue is a filled dent, red is a lowered bump (±4 mm scale).", "La geometría, sin la textura": "The geometry, without the texture", "El mismo modelo con y sin textura. En arcilla se ve lo que el color esconde: una superficie limpia, el surco de las costuras y los cordones con su volumen real.": "The same model with and without its texture. In clay you see what the colour hides: a clean surface, the seam grooves and the laces with their real volume.", "Renders nuevos del modelo final, con textura y en arcilla, desde el mismo ángulo.": "New renders of the final model, textured and in clay, from the same angle.", "Una costura que delataba el escaneo": "A seam that gave the scan away", "En una captura de Blender detectamos que la costura bajo el logo NFL estaba borrosa y con manchas lisas. Se sustituyó por la costura limpia del lado opuesto del mismo balón, alineada sobre la misma línea.": "In a Blender screenshot we spotted that the seam under the NFL logo was blurry and had smooth patches. It was replaced with the clean seam from the opposite side of the same ball, aligned on the same line.", "Antes: costura borrosa. Después: costura y grano del cuero continuos.": "Before: blurry seam. After: continuous seam and leather grain.", "Lo que es estimado, marcado": "What is estimated, marked", "Cerca del 36 % de la superficie (el panel de abajo, sus dos costuras y una punta) no se escaneó bien. Su color se tomó de otras partes del mismo balón y la luz y sombra que quedaron fijas en la textura se igualaron, sin tocar el grano, los cordones ni los logotipos.": "About 36% of the surface (the bottom panel, its two seams and one tip) did not scan well. Its colour was taken from other parts of the same ball, and the light and shadow baked into the texture were evened out without touching the grain, the laces or the logos.", "En magenta, las zonas con color estimado.": "In magenta, the areas with estimated colour.", "La textura final desplegada en UV, de 8192 × 4096 px (aquí reducida).": "The final UV-unwrapped texture, 8192 × 4096 px (scaled down here).", "De cerca": "Up close", "A 8192 × 4096 px, la textura aguanta un primer plano: se distingue el grano del cuero, los bordes del logotipo y la sombra de cada cordón.": "At 8192 × 4096 px the texture holds up in a close-up: you can see the leather grain, the edges of the logo and the shadow of each lace.", "Renders nuevos del modelo publicado, con la misma malla y textura que hay en Sketchfab.": "New renders of the published model, with the same mesh and texture as on Sketchfab.", "Publicado y probado dentro del visor": "Published and tested inside the headset", "El modelo es público en Sketchfab y se abre sin cuenta. Lo abrimos en el navegador del Meta Quest 3S y activamos el modo de realidad virtual del visor.": "The model is public on Sketchfab and opens without an account. We opened it in the Meta Quest 3S browser and switched on the viewer's VR mode.", "¿Se reconoce?": "Is it recognisable?", "Sí: silueta, paneles, cordones y logotipos identifican el balón de inmediato, y el grano se lee al acercarse.": "Yes: silhouette, panels, laces and logos identify the ball at once, and the grain reads when you lean in.", "¿La escala sirve?": "Does the scale work?", "Está a tamaño real (26,9 cm), así que se examina como si se tuviera en las manos.": "It is life size (26.9 cm), so you examine it as if you were holding it.", "¿Qué falló?": "What fell short?", "Flota sin una superficie de referencia. Recomendamos añadir un piso o una mesa en la escena para percibir mejor el tamaño.": "It floats with no reference surface. We recommend adding a floor or a table to the scene so the size reads better.", "Abrir en Sketchfab": "Open on Sketchfab", "Captura dentro del Meta Quest 3S, en el modo VR de Sketchfab. Abajo a la derecha, el rayo del mando.": "Capture inside the Meta Quest 3S, in Sketchfab's VR mode. Bottom right, the controller's ray.", "La página publicada en Sketchfab.": "The published Sketchfab page.", "El gemelo digital: el balón que envejece con el uso": "The digital twin: a ball that ages with use", "Una réplica solo copia la forma. Un gemelo digital además sigue el estado del objeto. El nuestro tiene siete capas: seis construidas y una propuesta, la conexión con sensores en el balón real.": "A replica only copies the shape. A digital twin also tracks the object's condition. Ours has seven layers: six built and one proposed, the link to sensors in the real ball.", "Réplica geométrica": "Geometric replica", "El escaneo limpio a escala real": "The clean scan at real scale", "Construida": "Built", "Datos del objeto": "Object data", "Medidas del modelo: 10,60 in de largo, 25,38 y 18,24 in de circunferencia, frente a los rangos NFL": "Measured from the model: 10.60 in long, 25.38 and 18.24 in circumference, against NFL ranges", "Estados visuales": "Visual states", "Texturas de nuevo, usado y gastado, y un patrón que decide qué zonas envejecen primero": "New, used and worn textures, plus a pattern that decides which areas age first", "Modelo para tiempo real": "Real-time model", "27 360 triángulos con tres deformaciones: desinflado, puntas gastadas y aplanado por apoyo": "27,360 triangles with three deformations: deflated, worn tips and flattened where it rests", "Simulación de desgaste": "Wear simulation", "Contactos, golpes y tiempo pintan una máscara de desgaste en la GPU": "Contacts, impacts and time paint a wear mask on the GPU", "Coeficientes estimados": "Estimated coefficients", "Experiencia en VR": "VR experience", "Aplicación en el Meta Quest 3S con panel de control y balón de referencia": "Meta Quest 3S app with a control panel and a reference ball", "Conexión con el balón real": "Link to the real ball", "Sensor de presión y temperatura en la válvula y unidad inercial, por Bluetooth": "Pressure and temperature sensor in the valve plus an inertial unit, over Bluetooth", "Propuesta": "Proposed", "Nuevo": "New", "Usado": "Used", "Gastado": "Worn", "Render nuevo de la malla para tiempo real con las tres texturas de estado y las deformaciones de desinflado, puntas y apoyo aplicadas en distinto grado. El estado nuevo sale del escaneo; los otros dos se hicieron con texturas generadas por IA, adaptadas al color del balón.": "New render of the real-time mesh with the three state textures and the deflation, tip and resting deformations applied in different amounts. The new state comes from the scan; the other two use AI-generated textures matched to the ball's colour.", "Cómo se convierte un golpe en desgaste": "How an impact becomes wear", "Cada contacto con el suelo, cada golpe y cada hora que pasa entran a la simulación. El desgaste se guarda en una textura con el mismo despliegue UV que el balón, así que cada marca cae justo donde ocurrió.": "Every contact with the ground, every impact and every hour that passes feeds the simulation. Wear is stored in a texture with the same UV layout as the ball, so each mark lands exactly where it happened.", "Entradas": "Inputs", "Rodar o deslizar": "Rolling or sliding", "césped, sintético, tierra, asfalto": "grass, turf, dirt, asphalt", "Golpes": "Impacts", "impulso mayor de 0,15 N·s": "impulse above 0.15 N·s", "Tiempo y temperatura": "Time and temperature", "fuga de aire, ley de gases ideales": "air leak, ideal gas law", "Panel y avance rápido": "Panel and fast-forward", "+1, +10, +100 sesiones": "+1, +10, +100 sessions", "convierte cada contacto": "turns every contact", "en desgaste y ajusta": "into wear and adjusts", "presión y forma": "pressure and shape", "Máscara de desgaste (UV)": "Wear mask (UV)", "R abrasión · G suciedad · B golpes": "R abrasion · G dirt · B impacts", "se pinta en la GPU, hasta 64": "painted on the GPU, up to 64", "contactos por pasada": "contacts per pass", "Presión interna": "Internal pressure", "baja con el tiempo y cambia": "drops over time and shifts", "con la temperatura; golpes": "with temperature; impacts", "en las puntas las aplanan": "on the tips flatten them", "Aspecto": "Look", "el shader mezcla nuevo,": "the shader blends new,", "usado y gastado según": "used and worn following", "la máscara": "the mask", "Forma": "Shape", "blend shapes: desinflado,": "blend shapes: deflated,", "puntas gastadas y": "worn tips and", "aplanado por apoyo": "flattened by resting", "mezcla": "blends", "mueve": "drives", "Diagrama nuevo, a partir del código del proyecto (WearSurface, BallWearSimulation, WearTimeLapse y los shaders WearPaint y WearComposite). La máscara se guarda entre sesiones.": "New diagram based on the project's code (WearSurface, BallWearSimulation, WearTimeLapse and the WearPaint and WearComposite shaders). The mask is saved between sessions.", "Cien sesiones en un clic": "A hundred sessions in one click", "El panel simula de golpe 1, 10 o 100 sesiones de juego, cambia la superficie, la presión y la temperatura, y permite volver a inflar o reiniciar el balón. Tras 100 sesiones, el balón simulado está sucio y gastado, con las puntas aplanadas y sin presión, junto al de referencia que sigue nuevo.": "The panel simulates 1, 10 or 100 play sessions at once, changes the surface, pressure and temperature, and lets you re-inflate or reset the ball. After 100 sessions the simulated ball is dirty and worn, with flattened tips and no pressure, next to the reference ball that is still new.", "Aquí la VR aporta algo que una tabla no da: el desgaste aparece repartido en 3D sobre toda la superficie, justo en las zonas que tocaron el suelo, y se puede girar y acercar a la cara.": "This is where VR adds something a table cannot: wear shows up spread in 3D across the whole surface, exactly where it touched the ground, and you can turn the ball and bring it up to your face.", "En el Meta Quest 3S, tras 100 sesiones: el panel indica puntas al 100 % y presión a 0 psi.": "On the Meta Quest 3S after 100 sessions: the panel shows tips at 100% and pressure at 0 psi.", "Lo que falta para un gemelo funcional": "What a working twin still needs", "Hoy el ritmo de desgaste, la fuga de aire y las deformaciones son estimaciones elegidas para que el resultado sea plausible. Esto es lo que lo convertiría en un gemelo calibrado:": "Today the wear rate, air leak and deformations are estimates chosen to look plausible. This is what would turn it into a calibrated twin:", "Medir": "Measure", "Masa, presión de inflado y rigidez del cuero, con báscula, manómetro y una prueba de rebote. Las medidas de tamaño ya salen del modelo.": "Mass, inflation pressure and leather stiffness, with a scale, a pressure gauge and a bounce test. Size measurements already come from the model.", "Calibrar": "Calibrate", "Volver a escanear el balón tras varias sesiones reales y ajustar los coeficientes hasta que el desgaste simulado coincida con el real.": "Re-scan the ball after several real sessions and tune the coefficients until simulated wear matches real wear.", "Conectar": "Connect", "Un sensor de presión y temperatura en la válvula y una unidad inercial dentro del balón, enviando datos por Bluetooth en lugar del panel.": "A pressure and temperature sensor in the valve and an inertial unit inside the ball, sending data over Bluetooth instead of the panel.", "Simular el pase": "Simulate the pass", "Con la velocidad y el giro medidos, calcular la trayectoria de un pase en espiral. La aplicación ya incluye una aproximación sencilla del vuelo, aún sin datos reales.": "With measured speed and spin, compute the path of a spiral pass. The app already includes a simple flight approximation, still without real data.", "Herramientas y uso de IA": "Tools and use of AI", "El proyecto se hizo con asistentes de IA, y revisamos todo lo que produjeron. La forma del balón y el color del estado nuevo vienen del escaneo; la IA no generó el modelo a partir de texto.": "The project was built with AI assistants, and we reviewed everything they produced. The ball's shape and the new-state colour come from the scan; AI did not generate the model from text.", "Herramienta": "Tool", "Para qué": "Used for", "Escaneo del balón con el teléfono": "Scanning the ball with a phone", "Limpieza de la malla, abolladuras, exportación y malla ligera para tiempo real": "Mesh cleanup, dent removal, export and the light real-time mesh", "Reparación de la textura y corrección de la luz": "Texture repair and lighting correction", "Publicación del modelo y vista en VR desde el navegador": "Publishing the model and viewing it in VR from the browser", "Simulación de desgaste, shaders, física y compilación para Android": "Wear simulation, shaders, physics and Android builds", "Pruebas en el visor": "Testing in the headset", "Dataset de medidas y estados de desgaste, y prompt engineering": "Measurement and wear-state dataset, and prompt engineering", "Texturas de desgaste del dataset e imágenes de referencia": "The dataset's wear textures and reference images", "Scripts de Python, código C# y shaders, publicación e instalación en el visor, documentación": "Python scripts, C# code and shaders, publishing, headset install and documentation", "Nuestro trabajo fue elegir el objeto, preparar y hacer el escaneo, revisar cada versión, detectar los defectos (las abolladuras y la costura borrosa), decidir cómo debía verse el resultado, probarlo en el visor y documentarlo.": "Our job was to choose the object, set up and run the scan, review every version, spot the defects (the dents and the blurry seam), decide what the result should look like, test it in the headset and document it.", "Proyecto en equipo con Jeffrey Andino · COMP397S, Modeling and Simulation II": "Team project with Jeffrey Andino · COMP397S, Modeling and Simulation II", "Modelo en Sketchfab": "Model on Sketchfab", "Wilson y NFL son marcas registradas de sus dueños. El modelo es un escaneo de un balón propio con fines académicos.": "Wilson and NFL are registered trademarks of their owners. The model is a scan of our own ball, made for academic purposes.", "Caso de estudio de portafolio sobre un balón de fútbol americano escaneado en 3D con un teléfono, limpiado en Blender con Python, publicado en Sketchfab y convertido en una simulación de desgaste en Unity para el visor Meta Quest 3S. Página larga con renders, antes y después, diagramas del flujo de trabajo y de la simulación, y una sección sobre el uso de IA. Similar a un case study de diseño 3D o realidad virtual.": "Portfolio case study of an American football 3D-scanned with a phone, cleaned up in Blender with Python, published on Sketchfab and turned into a Unity wear simulation for the Meta Quest 3S headset. Long page with renders, before-and-after images, workflow and simulation diagrams, and a section on the use of AI. Similar to a 3D design or virtual reality case study.", "Enlaces": "Links", "Secciones": "Sections", "Render del balón Wilson Prestige Junior escaneado, con cordones blancos y logotipos Wilson y NFL": "Render of the scanned Wilson Prestige Junior football, with white laces and Wilson and NFL logos", "Flujo de trabajo: captura con Scaniverse, malla cerrada y abolladuras en Blender con Python, textura con OpenCV, publicación en Sketchfab, simulación en Unity y aplicación en Meta Quest 3S": "Workflow: Scaniverse capture, watertight mesh and dent removal in Blender with Python, texture with OpenCV, publishing on Sketchfab, simulation in Unity and app on Meta Quest 3S", "Seis vistas del escaneo original con el papel de apoyo, arriba, frente al modelo final, abajo": "Six views of the original scan with the paper underneath, top, against the final model, bottom", "Antes y después de quitar las abolladuras y mapa de colores del cambio de forma": "Before and after removing the dents, and a colour map of the shape change", "Render del balón con su textura": "Render of the ball with its texture", "El mismo balón renderizado en arcilla gris, mostrando costuras y relieve de los cordones": "The same ball rendered in grey clay, showing the seams and the laces' relief", "Costura bajo el logo NFL antes y después de corregir la textura": "Seam under the NFL logo before and after fixing the texture", "Seis vistas del balón con las zonas de color estimado en magenta": "Six views of the ball with the estimated-colour areas in magenta", "Mapa de textura completo del balón desplegado en UV": "The ball's full UV texture map", "Primer plano de los cordones blancos sobre el cuero": "Close-up of the white laces on the leather", "Primer plano del logotipo Wilson y el escudo NFL sobre el cuero granulado": "Close-up of the Wilson logo and NFL shield on pebbled leather", "El balón visto dentro del Meta Quest 3S en el modo VR de Sketchfab, con el rayo del mando": "The ball seen inside the Meta Quest 3S in Sketchfab's VR mode, with the controller's ray", "Página del modelo publicada en Sketchfab": "The model's published Sketchfab page", "Tres balones lado a lado: nuevo, usado y gastado, cada uno más sucio y deformado": "Three balls side by side: new, used and worn, each dirtier and more deformed", "Diagrama de la simulación: los eventos de física y el panel alimentan BallWearSimulation, que pinta la máscara de desgaste en la GPU y ajusta la presión; la máscara mezcla tres texturas y la presión mueve tres deformaciones": "Simulation diagram: physics events and the panel feed BallWearSimulation, which paints the wear mask on the GPU and adjusts pressure; the mask blends three textures and pressure drives three deformations", "Captura en el visor: panel de control de la simulación y dos balones en una mesa, uno gastado y otro nuevo": "Capture in the headset: the simulation's control panel and two balls on a table, one worn and one new", "en VR": "in VR", "Español": "Español"};
-const R={};for(const k in T)R[T[k]]=k;
-const titles={es:document.title,en:T[document.title]||document.title};
-const nodes=[];
-const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode&&n.parentNode.nodeName;return (p==='SCRIPT'||p==='STYLE'||!n.nodeValue.trim())?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
-while(w.nextNode())nodes.push(w.currentNode);
-const attrs=[...document.querySelectorAll('[alt],[aria-label]')];
-const swap=(s,map)=>{const k=s.trim();if(!(k in map))return s;const i=s.indexOf(k);return s.slice(0,i)+map[k]+s.slice(i+k.length)};
-let cur='es';
-const btn=document.getElementById('lang');
-function set(l){
-  if(l===cur)return;const map=l==='en'?T:R;
-  for(const n of nodes)n.nodeValue=swap(n.nodeValue,map);
-  for(const e of attrs)for(const a of ['alt','aria-label'])if(e.hasAttribute(a))e.setAttribute(a,swap(e.getAttribute(a),map));
-  cur=l;document.documentElement.lang=l;document.title=titles[l];
-  btn.textContent=l==='en'?'Español':'English';btn.setAttribute('aria-pressed',l==='en');
-  btn.setAttribute('aria-label',l==='en'?'Cambiar a español':'Switch to English');
+const root=document.documentElement, btn=document.getElementById('lang');
+const titles={es:'Balón Wilson gemelo digital',en:'Wilson football digital twin'};
+const ui={es:{prev:'Anterior',next:'Siguiente',nav:'Secciones',rail:'Pasos del proceso',btn:'English',btnLab:'Switch to English'},en:{prev:'Previous',next:'Next',nav:'Sections',rail:'Process steps',btn:'Español',btnLab:'Cambiar a español'}};
+function setLang(l){
+  root.dataset.lang=l; root.lang=l; document.title=titles[l];
+  document.querySelectorAll('[data-alt-'+l+']').forEach(e=>e.alt=e.getAttribute('data-alt-'+l));
+  document.querySelectorAll('[data-aria-'+l+']').forEach(e=>e.setAttribute('aria-label',e.getAttribute('data-aria-'+l)));
+  btn.textContent=ui[l].btn; btn.setAttribute('aria-label',ui[l].btnLab); btn.setAttribute('aria-pressed',l==='en');
+  document.getElementById('prev').setAttribute('aria-label',ui[l].prev); document.getElementById('next').setAttribute('aria-label',ui[l].next);
+  document.querySelector('.nav').setAttribute('aria-label',ui[l].nav); document.getElementById('rail').setAttribute('aria-label',ui[l].rail);
   try{localStorage.setItem('lang',l)}catch(e){}
   if(location.hash==='#en'||location.hash==='#es')history.replaceState(null,'','#'+l);
+  paint();
 }
-btn.addEventListener('click',()=>set(cur==='es'?'en':'es'));
+btn.addEventListener('click',()=>setLang(root.dataset.lang==='es'?'en':'es'));
 let start='es';
 try{const s=localStorage.getItem('lang');if(s==='en'||s==='es')start=s;else if(/^en/i.test(navigator.language||''))start='en'}catch(e){}
-if(location.hash==='#en')start='en';if(location.hash==='#es')start='es';
-set(start);
-addEventListener('hashchange',()=>{if(location.hash==='#en')set('en');if(location.hash==='#es')set('es')});
+if(location.hash==='#en')start='en'; if(location.hash==='#es')start='es';
+addEventListener('hashchange',()=>{if(location.hash==='#en')setLang('en');if(location.hash==='#es')setLang('es')});
+
+const rail=document.getElementById('rail');
+const step=d=>{const c=rail.querySelector('.card');const w=c?c.getBoundingClientRect().width+16:400;rail.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+const cmp=document.getElementById('cmp'), r=document.getElementById('cmpr');
+r.addEventListener('input',()=>cmp.style.setProperty('--x',r.value+'%'));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reveals=[...document.querySelectorAll('.reveal')];
+reveals.forEach(p=>{const words=p.textContent.trim().split(/\s+/);p.innerHTML=words.map(w=>'<span class="w">'+w.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>').join(' ')});
+function paint(){
+  for(const p of reveals){
+    if(!p.offsetParent)continue;
+    const ws=p.querySelectorAll('.w');
+    if(reduce){ws.forEach(w=>w.classList.add('on'));continue}
+    const b=p.getBoundingClientRect(), vh=innerHeight;
+    const prog=Math.min(1,Math.max(0,(vh*.85-b.top)/(b.height+vh*.35)));
+    const n=Math.round(prog*ws.length);
+    ws.forEach((w,i)=>w.classList.toggle('on',i<n));
+  }
+}
+addEventListener('scroll',paint,{passive:true}); addEventListener('resize',paint);
+setLang(start);
 }
 </script>
 </body>
