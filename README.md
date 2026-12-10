@@ -2,8 +2,7 @@
 
 Portfolio case study by **Luis A. Cátala García** — team project with Jeffrey Andino for COMP397S, Modeling and Simulation II (December 2026).
 
-- Case study (English): https://static-v01d.github.io/wilson-football-digital-twin/en/
-- Caso de estudio (español): https://static-v01d.github.io/wilson-football-digital-twin/
+- Case study, English/Spanish toggle: https://static-v01d.github.io/wilson-football-digital-twin/ (opens in English with /#en)
 - 3D model on Sketchfab: https://skfb.ly/pRpOY
 
 A Wilson Prestige Junior football was scanned with a phone (Scaniverse), cleaned up in Blender with Python (watertight 182,880-triangle mesh, dent removal, 8192 × 4096 texture repair), published on Sketchfab and turned into a Unity (URP + OpenXR) wear simulation for the Meta Quest 3S.
